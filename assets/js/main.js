@@ -17,7 +17,7 @@
     : (localStorage.getItem('academic-lang') || CFG.defaultLang || 'en');
   if (lang !== 'en' && lang !== 'zh') lang = 'en';
 
-  var state = { filter: 'all', query: '', showAll: false };
+  var state = { filter: 'all', query: '', showAll: false, sort: 'default' };
   var citationData = null;   // 由 assets/js/citations.json 异步加载（OpenAlex）
 
   /* ------------------------------------------------------------- helpers */
@@ -185,6 +185,49 @@
     return [both(p.title), p.authors, both(p.venue), both(p.detail),
             p.year, p.algo, both(p.note)].join(' ').toLowerCase();
   }
+  // JCR 2024 影响因子（Clarivate 2025 年 6 月发布，与简历口径一致；来源已逐刊核实）。
+  // 中文核心期刊、会议/工作坊论文没有 JCR IF，按 IF 排序时统一排在后面。
+  var JIF_2024 = [
+    ['Transactions on Wireless Communications', 10.7],
+    ['Transactions on Mobile Computing',        9.2],
+    ['Internet of Things Journal',              8.9],
+    ['Intelligent Transportation Systems',      8.4],
+    ['Transactions on Communications',          8.3],
+    ['Vehicular Technology',                    7.1],
+    ['Cognitive Communications and Networking', 7.0],
+    ['Wireless Communications Letters',         5.5],
+    ['Drones',                                  4.8]
+  ];
+  function jifOf(p) {
+    if (p.type !== 'journal') return null;
+    var v = (p.venue && p.venue.en) || '';
+    for (var i = 0; i < JIF_2024.length; i++) {
+      if (v.indexOf(JIF_2024[i][0]) !== -1) return JIF_2024[i][1];
+    }
+    return null;
+  }
+  function citeCountOf(p) {
+    var cd = citationData && citationData.papers[p.rank];
+    return (cd && cd.count !== null && cd.count !== undefined) ? cd.count : -1;
+  }
+  function sortPubs(list) {
+    var arr = list.slice();
+    var s = state.sort;
+    arr.sort(function (a, b) {
+      if (s === 'date-desc') return (b.year - a.year) || (a.rank - b.rank);
+      if (s === 'date-asc')  return (a.year - b.year) || (a.rank - b.rank);
+      if (s === 'citations-desc') {
+        var ca = citeCountOf(a), cb = citeCountOf(b);
+        return (cb - ca) || (b.year - a.year) || (a.rank - b.rank);
+      }
+      if (s === 'if-desc') {
+        var ja = jifOf(a), jb = jifOf(b);
+        return ((jb === null ? -1 : jb) - (ja === null ? -1 : ja)) || (b.year - a.year) || (a.rank - b.rank);
+      }
+      return a.rank - b.rank;
+    });
+    return arr;
+  }
   // 把 detail 文本里的 DOI 转成可点击链接（先转义再替换纯 ASCII DOI，安全）
   function linkifyDetail(text) {
     var h = esc(text);
@@ -278,15 +321,24 @@
       if (state.filter === 'conf' && p.type === 'journal') return false;
       if (q && pubHaystack(p).indexOf(q) === -1) return false;
       return true;
-    }).sort(function (a, b) { return a.rank - b.rank; });
+    });
+    filtered = sortPubs(filtered);
 
     var browseAll = (state.filter === 'all' && !q);
     var limit = CFG.publicationPreviewCount || 8;
     var list = (browseAll && !state.showAll) ? filtered.slice(0, limit) : filtered;
 
-    $('#pub-count').textContent = lang === 'zh'
+    var sortNote = '';
+    if (state.sort === 'if-desc') {
+      sortNote = lang === 'zh'
+        ? ' · 按影响因子排序（JCR 2024，中文期刊/会议排在后）'
+        : ' · by impact factor (JCR 2024; non-JIF items last)';
+    } else if (state.sort === 'citations-desc') {
+      sortNote = lang === 'zh' ? ' · 按被引次数排序' : ' · sorted by citations';
+    }
+    $('#pub-count').textContent = (lang === 'zh'
       ? '显示 ' + list.length + ' / ' + filtered.length + ' 篇论文'
-      : 'Showing ' + list.length + ' of ' + filtered.length + ' publications';
+      : 'Showing ' + list.length + ' of ' + filtered.length + ' publications') + sortNote;
 
     if (!list.length) {
       $('#pub-list').innerHTML = '<li class="pub-empty">' +
@@ -310,6 +362,10 @@
         var linkHtml = p.link
           ? ' · <a class="pub-doi" href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">' + (lang === 'zh' ? '全文 PDF' : 'PDF') + '</a>'
           : '';
+        var jif = jifOf(p);
+        var hasIfInDetail = /IF\s*\d/.test(L(p.detail) || '');
+        var ifTag = (jif !== null && !hasIfInDetail)
+          ? '<span class="tag if-tag">IF ' + jif + '</span>' : '';
         return '<li class="pub-item">' +
           '<div class="pub-year">' + p.year + '</div>' +
           '<div class="pub-body">' +
@@ -318,7 +374,7 @@
             '<p class="pub-authors">' + highlightAuthors(p.authors) + '</p>' +
             '<p class="pub-venue">' + esc(L(p.venue)) + '</p>' +
             ((L(p.detail) || linkHtml) ? '<p class="pub-detail">' + linkifyDetail(L(p.detail)) + linkHtml + '</p>' : '') +
-            '<div class="pub-tags">' + roleTag + tags + citeTag + '</div>' +
+            '<div class="pub-tags">' + roleTag + tags + ifTag + citeTag + '</div>' +
             (L(p.note) ? '<p class="pub-note">' + esc(L(p.note)) + '</p>' : '') +
           '</div></li>';
       }).join('');
@@ -485,6 +541,11 @@
 
     $('#pub-search').addEventListener('input', function (e) {
       state.query = e.target.value;
+      renderPublications();
+    });
+
+    $('#pub-sort').addEventListener('change', function (e) {
+      state.sort = e.target.value;
       renderPublications();
     });
 

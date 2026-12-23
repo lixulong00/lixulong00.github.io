@@ -360,6 +360,21 @@ img { max-width: 100%; display: block; }
   margin-bottom: 14px;
 }
 .filter-group { display: flex; flex-wrap: wrap; gap: 5px; }
+.pub-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1 1 360px; justify-content: flex-end; }
+.sort-box {
+  display: flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 4px 10px; background: #fff; font-size: 12px; color: var(--ink-soft);
+}
+.sort-box select {
+  border: 0; background: transparent; color: var(--ink);
+  font-size: 12px; outline: none; cursor: pointer; max-width: 200px;
+}
+@media (max-width: 860px) {
+  .pub-controls { justify-content: flex-start; flex-basis: 100%; }
+  .sort-box { flex: 1 1 190px; }
+  .sort-box select { max-width: none; width: 100%; }
+}
 .filter-btn {
   padding: 5px 12px;
   border: 1px solid var(--line);
@@ -418,6 +433,7 @@ img { max-width: 100%; display: block; }
 .tag.cn    { background: #f5f2ee; color: #7b6248; border-color: #eae1d5; }
 .tag.conf  { background: #f3f5f4; color: #5a6b62; border-color: #e2e8e4; }
 .tag.role  { background: #fff; color: var(--ink-faint); border-color: var(--line); font-weight: 500; }
+.tag.if-tag { background: #f4f6fa; color: #3d5573; border-color: #e1e8f1; }
 .tag.cited {
   background: #f0f6f2; color: #356b4d; border-color: #d9e8de;
   text-decoration: none; transition: background .18s, color .18s;

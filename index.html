@@ -106,10 +106,22 @@
             <button type="button" class="filter-btn"        data-filter="journal" data-en="Journals" data-zh="期刊">Journals</button>
             <button type="button" class="filter-btn"        data-filter="conf"   data-en="Conferences" data-zh="会议">Conferences</button>
           </div>
-          <label class="search-box">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 1.6a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8zM12.7 12.7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            <input type="search" id="pub-search" data-en-placeholder="Search title, author, venue, year…" data-zh-placeholder="搜索标题 / 作者 / 期刊 / 年份…" placeholder="Search title, author, venue, year…" autocomplete="off">
-          </label>
+          <div class="pub-controls">
+            <label class="sort-box">
+              <span data-en="Sort" data-zh="排序">Sort</span>
+              <select id="pub-sort" aria-label="Sort publications">
+                <option value="default" data-en="Default" data-zh="默认（一作优先）">Default</option>
+                <option value="date-desc" data-en="Date: newest first" data-zh="发表时间（新→旧）">Date: newest first</option>
+                <option value="date-asc" data-en="Date: oldest first" data-zh="发表时间（旧→新）">Date: oldest first</option>
+                <option value="citations-desc" data-en="Citations: most cited" data-zh="引用量（高→低）">Citations: most cited</option>
+                <option value="if-desc" data-en="Impact factor (JCR 2024)" data-zh="影响因子（JCR 2024）">Impact factor (JCR 2024)</option>
+              </select>
+            </label>
+            <label class="search-box">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 1.6a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8zM12.7 12.7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <input type="search" id="pub-search" data-en-placeholder="Search title, author, venue, year…" data-zh-placeholder="搜索标题 / 作者 / 期刊 / 年份…" placeholder="Search title, author, venue, year…" autocomplete="off">
+            </label>
+          </div>
         </div>
 
         <div class="pub-count" id="pub-count"></div>
