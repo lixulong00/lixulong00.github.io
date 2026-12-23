@@ -394,12 +394,19 @@
     var nQ2 = D.publications.filter(function (p) {
       return p.role === 'first' && (p.tags || []).some(function (t) { return t.kind === 'q2'; });
     }).length;
+    var hasEsi = function (p) { return (p.tags || []).some(function (t) { return t.kind === 'esi'; }); };
+    var nEsiFirst = D.publications.filter(function (p) { return p.role === 'first' && hasEsi(p); }).length;
+    var nEsiCo = D.publications.filter(function (p) { return p.role !== 'first' && hasEsi(p); }).length;
+    var esiFirstZh = nEsiFirst ? '，含 ESI 高被引论文 ' + nEsiFirst + ' 篇' : '';
+    var esiFirstEn = nEsiFirst ? ', including ' + (nEsiFirst === 1 ? 'one ESI Highly Cited Paper' : nEsiFirst + ' ESI Highly Cited Papers') : '';
+    var esiCoZh = nEsiCo ? '（含 ESI 高被引论文 ' + nEsiCo + ' 篇）' : '';
+    var esiCoEn = nEsiCo ? ' (including ' + (nEsiCo === 1 ? 'another ESI Highly Cited Paper' : nEsiCo + ' ESI Highly Cited Papers') + ')' : '';
     $('#pub-summary').textContent = lang === 'zh'
       ? '以第一作者发表 SCI/EI 论文 ' + nFirst + ' 篇（中科院一区 Top ' + nQ1 + ' 篇、二区 Top ' + nQ2 +
-        ' 篇，含 ESI 高被引论文 1 篇），合作发表论文 ' + nCo + ' 篇。可按类别筛选，或按标题、作者、期刊、年份检索。'
+        ' 篇' + esiFirstZh + '），合作发表论文 ' + nCo + ' 篇' + esiCoZh + '。可按类别筛选，或按标题、作者、期刊、年份检索。'
       : nFirst + ' first-author SCI/EI papers (' + nQ1 + ' in CAS Q1 Top journals, ' + nQ2 +
-        ' in CAS Q2 Top journals, including one ESI Highly Cited Paper) plus ' + nCo +
-        ' co-authored papers. Filter by category or search across titles, authors, venues and years.';
+        ' in CAS Q2 Top journals' + esiFirstEn + ') plus ' + nCo +
+        ' co-authored papers' + esiCoEn + '. Filter by category or search across titles, authors, venues and years.';
 
     var credit = $('#citation-credit');
     if (credit) {
