@@ -18,6 +18,7 @@
   if (lang !== 'en' && lang !== 'zh') lang = 'en';
 
   var state = { filter: 'all', query: '', showAll: false };
+  var citationData = null;   // 由 assets/js/citations.json 异步加载（OpenAlex）
 
   /* ------------------------------------------------------------- helpers */
   function L(v) {
@@ -133,6 +134,9 @@
       { n: granted + '/' + D.patents.length, en: 'Patents granted',    zh: '已授权 / 总专利' },
       { n: D.projects.length,              en: 'National projects',    zh: '国家级项目' }
     ];
+    if (citationData) {
+      stats.push({ n: citationData.totalCitations, en: 'Citations (OpenAlex)', zh: '累计被引 (OpenAlex)' });
+    }
     $('#stats').innerHTML = stats.map(function (s) {
       return '<div class="stat"><span class="stat-num">' + esc(s.n) + '</span>' +
         '<span class="stat-label">' + esc(s[lang]) + '</span></div>';
@@ -213,6 +217,13 @@
         var roleTag = p.role === 'first'
           ? '<span class="tag role">' + (lang === 'zh' ? '第一作者' : 'First author') + '</span>'
           : '<span class="tag role">' + esc(L(p.authorPos)) + '</span>';
+        var citeTag = '';
+        var cd = citationData && citationData.papers[p.rank];
+        if (cd && cd.count !== null) {
+          citeTag = '<a class="tag cited" href="' + esc(cd.openalex || 'https://openalex.org/') +
+            '" target="_blank" rel="noopener noreferrer" title="OpenAlex">' +
+            (lang === 'zh' ? '被引 ' + cd.count + ' 次' : 'Cited by ' + cd.count) + '</a>';
+        }
         return '<li class="pub-item">' +
           '<div class="pub-year">' + p.year + '</div>' +
           '<div class="pub-body">' +
@@ -221,7 +232,7 @@
             '<p class="pub-authors">' + highlightAuthors(p.authors) + '</p>' +
             '<p class="pub-venue">' + esc(L(p.venue)) + '</p>' +
             (L(p.detail) ? '<p class="pub-detail">' + esc(L(p.detail)) + '</p>' : '') +
-            '<div class="pub-tags">' + roleTag + tags + '</div>' +
+            '<div class="pub-tags">' + roleTag + tags + citeTag + '</div>' +
             (L(p.note) ? '<p class="pub-note">' + esc(L(p.note)) + '</p>' : '') +
           '</div></li>';
       }).join('');
@@ -247,6 +258,23 @@
       : nFirst + ' first-author SCI/EI papers (' + nQ1 + ' in CAS Q1 Top journals, ' + nQ2 +
         ' in CAS Q2 Top journals, including one ESI Highly Cited Paper) plus ' + nCo +
         ' co-authored papers. Filter by category or search across titles, authors, venues and years.';
+
+    var credit = $('#citation-credit');
+    if (credit) {
+      if (citationData) {
+        credit.hidden = false;
+        credit.innerHTML = lang === 'zh'
+          ? '引用数据来自 <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a>，更新于 ' +
+            esc(citationData.updated) + '（已匹配 ' + citationData.matched + '/' + citationData.total +
+            ' 篇）；统计口径与 Google Scholar 不同，此处仅汇总本站已收录论文的被引次数。'
+          : 'Citation data from <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a>, updated ' +
+            esc(citationData.updated) + ' (' + citationData.matched + '/' + citationData.total +
+            ' papers matched). Coverage differs from Google Scholar; only publications listed on this site are counted.';
+      } else {
+        credit.hidden = true;
+        credit.textContent = '';
+      }
+    }
   }
 
   /* -------------------------------------------------------------- patents */
@@ -437,8 +465,19 @@
     } catch (e) { /* noop */ }
   }
 
+  /* ------------------------------------------------------ citation data */
+  // citations.json 由 scripts/update-citations.cjs 在部署时生成（OpenAlex）。
+  // 加载失败时静默降级：站点照常显示，只是不出现被引次数。
+  function loadCitations() {
+    fetch('assets/js/citations.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.papers) { citationData = d; renderAll(); } })
+      .catch(function () { /* offline / file:// : ignore */ });
+  }
+
   /* ----------------------------------------------------------------- init */
   renderAll();
   bindEvents();
   injectStructuredData();
+  loadCitations();
 })();

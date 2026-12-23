@@ -4,6 +4,9 @@ name: Deploy academic homepage
 on:
   push:
     branches: [main]
+  # 每周一 UTC 03:00（北京 11:00）自动刷新引用数并重新发布
+  schedule:
+    - cron: '0 3 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -24,6 +27,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Refresh citation counts (OpenAlex)
+        run: node scripts/update-citations.cjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
