@@ -289,7 +289,7 @@
     }).join('');
 
     $('#service-grid').innerHTML =
-      '<div class="service-card"><h4>' + (lang === 'zh' ? '期刊审稿' : 'Journal Reviewing') + '</h4><p>' +
+      '<div class="service-card"><h4>' + (lang === 'zh' ? '期刊审稿与编辑服务' : 'Journal Reviewing & Editorial Service') + '</h4><p>' +
         esc(L(D.service.review)) + '</p></div>' +
       '<div class="service-card"><h4>' + (lang === 'zh' ? '会议报告' : 'Conference Presentations') + '</h4><p>' +
         esc(L(D.service.talks)) + '</p></div>';

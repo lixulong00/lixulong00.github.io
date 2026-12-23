@@ -37,8 +37,8 @@ window.SITE_DATA = {
         zh: '研究聚焦多智能体深度强化学习与低空工业物联网的交叉方向，包括无人机辅助的安全数据收集、计算卸载与资源分配、物理层安全约束下的信息年龄（AoI）优化，以及网络切片与多态网络的两时间尺度动态重构。方法上以 TD3 / SAC / PPO / MAPPO / MASAC 为基础，结合随机网络蒸馏置信评估、注意力机制、合作博弈 Shapley 值、原对偶优化与迁移学习，重点解决动态性、异构性、部分可观测性、维度变化与安全约束下的决策问题。'
       },
       {
-        en: 'During my doctoral study I published 12 first-author SCI/EI papers (6 in CAS Q1 Top journals, 2 in CAS Q2 Top journals, including one ESI Highly Cited Paper), co-authored 12 further papers, and filed 10 patents. I have served as a reviewer for IEEE TWC, TMC, TCCN and TITS, and presented work orally in English at ACM CoNEXT 2025 and IEEE UCom 2023/2025.',
-        zh: '博士在读期间以第一作者发表 SCI/EI 论文 12 篇（中科院一区 Top 6 篇、二区 Top 2 篇，含 ESI 高被引论文 1 篇），合作发表论文 12 篇，申请/授权专利 10 项。长期担任 IEEE TWC、TMC、TCCN、TITS 等期刊审稿人，并在 ACM CoNEXT 2025、IEEE UCom 2023/2025 等会议进行全英文口头报告。'
+        en: 'During my doctoral study I published 12 first-author SCI/EI papers (6 in CAS Q1 Top journals, 2 in CAS Q2 Top journals, including one ESI Highly Cited Paper), co-authored 12 further papers, and filed 10 patents. I have served as a reviewer for IEEE TWC, TMC, TCCN and TITS, as a Guest Editor for the Journal of Electronics & Information Technology, and presented work orally in English at ACM CoNEXT 2025 and IEEE UCom 2023/2025.',
+        zh: '博士在读期间以第一作者发表 SCI/EI 论文 12 篇（中科院一区 Top 6 篇、二区 Top 2 篇，含 ESI 高被引论文 1 篇），合作发表论文 12 篇，申请/授权专利 10 项。长期担任 IEEE TWC、TMC、TCCN、TITS 等期刊审稿人，担任《电子与信息学报》客座编辑，并在 ACM CoNEXT 2025、IEEE UCom 2023/2025 等会议进行全英文口头报告。'
       }
     ],
     interestsShort: {
@@ -466,8 +466,8 @@ window.SITE_DATA = {
   /* ------------------------------------------------------------ Service */
   service: {
     review: {
-      en: 'Long-term reviewer for IEEE Transactions on Wireless Communications (TWC), IEEE Transactions on Mobile Computing (TMC), IEEE Transactions on Cognitive Communications and Networking (TCCN), and IEEE Transactions on Intelligent Transportation Systems (TITS).',
-      zh: '长期担任 IEEE TWC、IEEE TMC、IEEE TCCN、IEEE TITS 等国际顶级期刊审稿人。'
+      en: 'Long-term reviewer for IEEE Transactions on Wireless Communications (TWC), IEEE Transactions on Mobile Computing (TMC), IEEE Transactions on Cognitive Communications and Networking (TCCN), and IEEE Transactions on Intelligent Transportation Systems (TITS), as well as Guest Editor for the Journal of Electronics & Information Technology.',
+      zh: '长期担任 IEEE TWC、IEEE TMC、IEEE TCCN、IEEE TITS 等国际顶级期刊审稿人，并担任《电子与信息学报》客座编辑。'
     },
     talks: {
       en: 'English oral presentations at ACM CoNEXT 2025, IEEE UCom 2025 and IEEE UCom 2023.',
