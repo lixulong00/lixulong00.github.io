@@ -37,8 +37,8 @@ window.SITE_DATA = {
         zh: '研究聚焦多智能体深度强化学习与低空工业物联网的交叉方向，包括无人机辅助的安全数据收集、计算卸载与资源分配、物理层安全约束下的信息年龄（AoI）优化，以及网络切片与多态网络的两时间尺度动态重构。方法上以 TD3 / SAC / PPO / MAPPO / MASAC 为基础，结合随机网络蒸馏置信评估、注意力机制、合作博弈 Shapley 值、原对偶优化与迁移学习，重点解决动态性、异构性、部分可观测性、维度变化与安全约束下的决策问题。'
       },
       {
-        en: 'During my doctoral study I published 12 first-author SCI/EI papers (6 in CAS Q1 Top journals, 2 in CAS Q2 Top journals, including one ESI Highly Cited Paper), co-authored 12 further papers, and filed 10 patents. I have served as a reviewer for IEEE TWC, TMC, TCCN and TITS, as a Guest Editor for the Journal of Electronics & Information Technology, and presented work orally in English at ACM CoNEXT 2025 and IEEE UCom 2023/2025.',
-        zh: '博士在读期间以第一作者发表 SCI/EI 论文 12 篇（中科院一区 Top 6 篇、二区 Top 2 篇，含 ESI 高被引论文 1 篇），合作发表论文 12 篇，申请/授权专利 10 项。长期担任 IEEE TWC、TMC、TCCN、TITS 等期刊审稿人，担任《电子与信息学报》客座编辑，并在 ACM CoNEXT 2025、IEEE UCom 2023/2025 等会议进行全英文口头报告。'
+        en: 'During my doctoral study I published 12 first-author SCI/EI papers (6 in CAS Q1 Top journals, 2 in CAS Q2 Top journals, including one ESI Highly Cited Paper), co-authored 18 further papers, and filed 10 patents. I have served as a reviewer for IEEE TWC, TMC, TCCN and TITS, as a Guest Editor for the Journal of Electronics & Information Technology, and presented work orally in English at ACM CoNEXT 2025 and IEEE UCom 2023/2025.',
+        zh: '博士在读期间以第一作者发表 SCI/EI 论文 12 篇（中科院一区 Top 6 篇、二区 Top 2 篇，含 ESI 高被引论文 1 篇），合作发表论文 18 篇，申请/授权专利 10 项。长期担任 IEEE TWC、TMC、TCCN、TITS 等期刊审稿人，担任《电子与信息学报》客座编辑，并在 ACM CoNEXT 2025、IEEE UCom 2023/2025 等会议进行全英文口头报告。'
       }
     ],
     interestsShort: {
@@ -154,7 +154,7 @@ window.SITE_DATA = {
   ],
 
   /* ------------------------------------------------------- Publications */
-  /* rank 用于默认排序：1–12 为一作（前 8 篇即简历列出的代表作），13–24 为合作论文 */
+  /* rank 用于默认排序：1–12 为一作（前 8 篇即简历列出的代表作），13–24 为简历合作论文，25–30 为联网检索补充的合作论文（rank 一经确定请勿改动，引用统计按 rank 关联） */
   publications: [
     {
       rank: 1, year: 2024, type: 'journal', role: 'first', algo: 'ARL-MAPPO',
@@ -418,6 +418,61 @@ window.SITE_DATA = {
       detail: 'Dec. 2026 · DOI 10.1109/TMC.2026.3725358',
       tags: [{ en: 'CCF-A', zh: 'CCF-A', kind: 'ccfa' }],
       note: { en: 'Self-evolving virtual network orchestration from devices to cloud over shared infrastructure (title-based summary).', zh: '共享基础设施上覆盖设备到云的自演进虚拟网络编排（据题名整理）。' }
+    },
+    {
+      rank: 25, year: 2023, type: 'journal', role: 'co', authorPos: { en: '3rd author', zh: '第三作者' },
+      title: { en: 'Deep Reinforcement Learning Based Resource Allocation and Trajectory Planning in Integrated Sensing and Communications UAV Network', zh: '通感一体化无人机网络中基于深度强化学习的资源分配与轨迹规划' },
+      authors: 'Yunhui Qin, Zhongshan Zhang, Xulong Li, Wei Huangfu, Haijun Zhang',
+      venue: { en: 'IEEE Transactions on Wireless Communications (TWC)', zh: 'IEEE Transactions on Wireless Communications (TWC)' },
+      detail: 'vol. 22, no. 11, pp. 8158–8169, Nov. 2023 · DOI 10.1109/TWC.2023.3260304',
+      tags: [{ en: 'CAS Q1 Top', zh: '中科院一区 Top', kind: 'q1' }, { en: 'CCF-B', zh: 'CCF-B', kind: 'q2' }],
+      note: { en: 'Joint resource allocation and trajectory planning for ISAC-UAV networks using deep reinforcement learning.', zh: '面向通感一体化无人机网络，用深度强化学习联合优化资源分配与飞行轨迹。' }
+    },
+    {
+      rank: 26, year: 2026, type: 'journal', role: 'co', authorPos: { en: '3rd author', zh: '第三作者' },
+      title: { en: 'Reinforcement Learning-Based User Pairing and Power Allocation for PASS-Enhanced NOMA-ISAC Networks', zh: 'PASS 增强 NOMA-ISAC 网络中基于强化学习的用户配对与功率分配' },
+      authors: 'Yunhui Qin, Yaru Fu, Xulong Li, Difei Cao, Yongxu Zhu, Haijun Zhang',
+      venue: { en: 'IEEE Transactions on Vehicular Technology (TVT)', zh: 'IEEE Transactions on Vehicular Technology (TVT)' },
+      detail: 'Early Access, pp. 1–13, 2026 · DOI 10.1109/TVT.2026.3765104',
+      tags: [{ en: 'CAS Q2 Top', zh: '中科院二区 Top', kind: 'q2' }],
+      note: { en: 'Reinforcement learning for user pairing and power allocation in pinching-antenna (PASS) NOMA-ISAC networks (title-based summary).', zh: '针对 Pinching 天线（PASS）辅助的 NOMA 通感一体化网络，研究强化学习用户配对与功率分配（据题名整理）。' }
+    },
+    {
+      rank: 27, year: 2026, type: 'conference', role: 'co', authorPos: { en: '3rd author', zh: '第三作者' },
+      title: { en: 'A Dynamic Service-to-Slice Co-Evolutionary Framework Without Prior Labels in Society 5.0', zh: '社会 5.0 中无先验标签的服务到切片动态共演化框架' },
+      authors: 'Zehui Li, Wencan Mao, Xulong Li, Yaxi Liu, Wei Huangfu, Yusheng Ji',
+      venue: { en: 'IEEE INFOCOM 2026 (Tokyo, Japan)', zh: 'IEEE INFOCOM 2026（日本东京）' },
+      detail: 'pp. 1–6, May 2026 · DOI 10.1109/INFOCOM59046.2026.11571452',
+      tags: [{ en: 'CCF-A', zh: 'CCF-A', kind: 'ccfa' }],
+      note: { en: 'Label-free co-evolution of services and network slices for Society 5.0 (title-based summary).', zh: '面向社会 5.0 业务场景，研究无需先验标签的服务与网络切片动态共演化机制（据题名整理）。' }
+    },
+    {
+      rank: 28, year: 2026, type: 'conference', role: 'co', authorPos: { en: '3rd author', zh: '第三作者' },
+      title: { en: 'Network Slicing in Integrated Sensing and Communication: A Flexible Multi-Domain Resource Allocation Scheme', zh: '通感一体化中的网络切片：一种灵活的多域资源分配方案' },
+      authors: 'Qikun Xu, Yaxi Liu, Xulong Li, Meng Gu, Wei Huangfu, Haijun Zhang',
+      venue: { en: 'IEEE ICC 2026', zh: 'IEEE ICC 2026' },
+      detail: 'pp. 1–6, May 2026 · DOI 10.1109/ICC59461.2026.11587276',
+      tags: [{ en: 'CCF-C', zh: 'CCF-C', kind: 'conf' }],
+      note: { en: 'Multi-domain resource allocation for network slicing in ISAC systems (title-based summary).', zh: '面向通感一体化系统的网络切片多域资源灵活分配（据题名整理）。' }
+    },
+    {
+      rank: 29, year: 2026, type: 'conference', role: 'co', authorPos: { en: '3rd author', zh: '第三作者' },
+      title: { en: 'UAV-Enabled Integrated Sensing, Semantic Communication, and Computation: Disaster-Oriented Edge Computing and Sensing', zh: '无人机使能的感知、语义通信与计算一体化：面向灾害的边缘计算与感知' },
+      authors: 'Yaxi Liu, Wencan Mao, Xulong Li, Meng Gu, Yu Xiao, Wei Huangfu, Keping Long',
+      venue: { en: 'IEEE ICFEC 2026', zh: 'IEEE ICFEC 2026' },
+      detail: 'pp. 65–72, May 2026 · DOI 10.1109/ICFEC69006.2026.00016',
+      tags: [{ en: 'EI Conference', zh: 'EI 会议', kind: 'conf' }],
+      note: { en: 'Integrates sensing, semantic communication and computation on UAVs for disaster scenarios (title-based summary).', zh: '在无人机平台上融合感知、语义通信与计算能力，服务灾害应急场景（据题名整理）。' }
+    },
+    {
+      rank: 30, year: 2025, type: 'conference', role: 'co', authorPos: { en: '3rd author', zh: '第三作者' },
+      title: { en: 'Joint Resource Allocation and Trajectory Planning in Air-Ground Collaborative Edge Computing Power Offloading Network', zh: '空地协同边缘算力卸载网络中的资源分配与轨迹联合规划' },
+      authors: 'Meng Gu, Yaxi Liu, Xulong Li, Jiahao Huo, Wei Huangfu',
+      venue: { en: 'IFIP Networking 2025 (Limassol, Cyprus)', zh: 'IFIP Networking 2025（塞浦路斯利马索尔）' },
+      detail: 'pp. 71–77, May 2025 (Open Access)',
+      link: 'https://dl.ifip.org/db/conf/networking/networking2025/1571132733.pdf',
+      tags: [{ en: 'Conference', zh: '会议论文', kind: 'conf' }],
+      note: { en: 'Air-ground cooperative offloading with UAVs and auxiliary vehicles solved by SAC and PPO; auxiliary ground vehicles markedly reduce task-offloading failure penalty.', zh: '引入地面辅助无人车协同 UAV 进行算力卸载，对比 SAC 与 PPO：空地协同显著降低任务卸载失败惩罚。' }
     }
   ],
 

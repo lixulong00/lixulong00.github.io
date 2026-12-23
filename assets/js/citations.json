@@ -2,153 +2,402 @@
   "updated": "2026-12-23",
   "source": "OpenAlex",
   "sourceUrl": "https://openalex.org/",
-  "total": 24,
-  "matched": 21,
-  "totalCitations": 242,
+  "total": 30,
+  "matched": 26,
+  "totalCitations": 462,
+  "stats": {
+    "sinceYear": 2021,
+    "citations": 462,
+    "citationsSince": 462,
+    "hIndex": 9,
+    "hIndexSince": 9,
+    "i10Index": 9,
+    "i10IndexSince": 9,
+    "byYear": {
+      "2022": 0,
+      "2023": 8,
+      "2024": 55,
+      "2025": 144,
+      "2026": 255
+    }
+  },
   "papers": {
     "1": {
       "doi": "10.1109/tmc.2024.3439016",
       "title": "Secure Offloading With Adversarial Multi-Agent Reinforcement Learning Against Intelligent Eavesdroppers in UAV Enabled Mobile Edge Computing",
       "count": 35,
-      "openalex": "https://openalex.org/W4401357215"
+      "openalex": "https://openalex.org/W4401357215",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 19
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 16
+        }
+      ]
     },
     "2": {
       "doi": "10.1109/tmc.2026.3665671",
       "title": "Dynamic and Heterogeneous Network Slicing for Vehicular Edge Computing Based on Two-Timescale Reinforcement Learning",
       "count": 2,
-      "openalex": "https://openalex.org/W7129496914"
+      "openalex": "https://openalex.org/W7129496914",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 2
+        }
+      ]
     },
     "3": {
       "doi": "10.1109/twc.2025.3602188",
       "title": "Secrecy Sum Rate Maximization in UAV-IRS Assisted Networks With Credit-Aware Cooperative Multi-Agent Reinforcement Learning",
       "count": 6,
-      "openalex": "https://openalex.org/W4413925486"
+      "openalex": "https://openalex.org/W4413925486",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 6
+        }
+      ]
     },
     "4": {
       "doi": "10.1109/tccn.2025.3565942",
       "title": "Self-Adjusting Network Slicing for Dynamic Heterogeneous Task Offloading in UAV-Enabled Mobile Edge Computing",
       "count": 23,
-      "openalex": "https://openalex.org/W4410027545"
+      "openalex": "https://openalex.org/W4410027545",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 19
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 4
+        }
+      ]
     },
     "5": {
       "doi": "10.1109/tccn.2026.3656306",
       "title": "Efficient and Secure UAV-Assisted Industrial Internet of Things Based on Confidence-Weighted Reinforcement Learning",
       "count": 4,
-      "openalex": "https://openalex.org/W7124877402"
+      "openalex": "https://openalex.org/W7124877402",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 4
+        }
+      ]
     },
     "6": {
       "doi": "10.1109/jiot.2023.3264253",
       "title": "Heuristically Assisted Multiagent RL Based Framework for Computation Offloading and Resource Allocation of Mobile-Edge Computing",
       "count": 25,
-      "openalex": "https://openalex.org/W4362513737"
+      "openalex": "https://openalex.org/W4362513737",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 5
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 10
+        },
+        {
+          "year": 2024,
+          "cited_by_count": 8
+        },
+        {
+          "year": 2023,
+          "cited_by_count": 2
+        }
+      ]
     },
     "7": {
       "doi": "10.1109/tits.2025.3587889",
       "title": "Attention-Driven MARL for AoI Minimization in UAV-Assisted Intelligent Transport Systems",
       "count": 9,
-      "openalex": "https://openalex.org/W4412619191"
+      "openalex": "https://openalex.org/W4412619191",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 9
+        }
+      ]
     },
     "8": {
       "doi": "10.1109/tvt.2023.3338612",
       "title": "Computation Offloading and Trajectory Planning of Multi-UAV-Enabled MEC: A Knowledge-Assisted Multiagent Reinforcement Learning Approach",
       "count": 53,
-      "openalex": "https://openalex.org/W4389317881"
+      "openalex": "https://openalex.org/W4389317881",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 28
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 18
+        },
+        {
+          "year": 2024,
+          "cited_by_count": 7
+        }
+      ]
     },
     "9": {
       "doi": null,
       "title": "Computation Offloading Scheme for Multi-UAV-RIS Cooperative MEC Networks",
       "count": null,
-      "openalex": null
+      "openalex": null,
+      "yearly": null
     },
     "10": {
       "doi": "10.1145/3769697.3771240",
       "title": "The Law of Network Morphic Evolution: Dynamic Reconfiguration in Polymorphic Networks via Free Energy Minimization",
       "count": 0,
-      "openalex": "https://openalex.org/W4417127003"
+      "openalex": "https://openalex.org/W4417127003",
+      "yearly": []
     },
     "11": {
       "doi": "10.1109/ucom59132.2023.10257579",
       "title": "AoI Minimization in UAV-Assisted IoT Network: A Reinforcement Learning Approach",
       "count": 5,
-      "openalex": "https://openalex.org/W4387088885"
+      "openalex": "https://openalex.org/W4387088885",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 1
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 2
+        },
+        {
+          "year": 2024,
+          "cited_by_count": 2
+        }
+      ]
     },
     "12": {
       "doi": "10.1109/ucom67224.2025.11336844",
       "title": "Achieving Ultra-Low Latency in Industrial PONs: A SAC Reinforcement Learning Approach",
       "count": 0,
-      "openalex": "https://openalex.org/W7125221957"
+      "openalex": "https://openalex.org/W7125221957",
+      "yearly": []
     },
     "13": {
       "doi": "10.1145/3636534.3698220",
       "title": "UAV-Assisted Integrated Sensing and Communication for Emergency Rescue Activities Based on Transfer Deep Reinforcement Learning",
       "count": 15,
-      "openalex": "https://openalex.org/W4405014440"
+      "openalex": "https://openalex.org/W4405014440",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 8
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 7
+        }
+      ]
     },
     "14": {
       "doi": "10.1109/tvt.2025.3591850",
       "title": "Resource Allocation for UAV-Enabled Spatio-Temporal Crowdsourcing in Smart Cities",
       "count": 10,
-      "openalex": "https://openalex.org/W4412605490"
+      "openalex": "https://openalex.org/W4412605490",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 8
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 2
+        }
+      ]
     },
     "15": {
       "doi": "10.1109/tccn.2025.3585254",
       "title": "Multi-Modal Trajectory Planning for Emergency-Oriented Air-Ground Collaborative Sensing and Communication",
       "count": 19,
-      "openalex": "https://openalex.org/W4411948786"
+      "openalex": "https://openalex.org/W4411948786",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 15
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 4
+        }
+      ]
     },
     "16": {
       "doi": "10.1109/tcomm.2025.3591748",
       "title": "Joint Task Scheduling and Resource Allocation for UAV-Assisted Air-Ground Collaborative Integrated Sensing, Computation, and Communication",
       "count": 20,
-      "openalex": "https://openalex.org/W4412605396"
+      "openalex": "https://openalex.org/W4412605396",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 18
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 2
+        }
+      ]
     },
     "17": {
       "doi": "10.1109/tvt.2024.3450956",
       "title": "Primal-Dual Deep Reinforcement Learning for Periodic Coverage-Assisted UAV Secure Communications",
       "count": 7,
-      "openalex": "https://openalex.org/W4401943204"
+      "openalex": "https://openalex.org/W4401943204",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 4
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 3
+        }
+      ]
     },
     "18": {
       "doi": "10.3390/drones8110647",
       "title": "UAV-Enabled Diverse Data Collection via Integrated Sensing and Communication Functions Based on Deep Reinforcement Learning",
       "count": 6,
-      "openalex": "https://openalex.org/W4404107899"
+      "openalex": "https://openalex.org/W4404107899",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 3
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 3
+        }
+      ]
     },
     "19": {
       "doi": "10.13374/j.issn2095-9389.2024.06.01.001",
       "title": "Resource Allocation for UAV Spatio-Temporal Crowdsourcing in Industrial Scenarios",
       "count": null,
-      "openalex": null
+      "openalex": null,
+      "yearly": null
     },
     "20": {
       "doi": "10.19665/j.issn1001-2400.20251111",
       "title": "Reinforcement-Learning-Based Cooperative Task Offloading for Multi-UAV MEC",
       "count": null,
-      "openalex": null
+      "openalex": null,
+      "yearly": null
     },
     "21": {
       "doi": "10.1109/ucom62433.2024.10695934",
       "title": "UAV-RIS Assisted AoI Minimization in IoT Networks: A Reinforcement Learning Approach",
       "count": 1,
-      "openalex": "https://openalex.org/W4403125120"
+      "openalex": "https://openalex.org/W4403125120",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 1
+        }
+      ]
     },
     "22": {
       "doi": "10.1109/ucom67224.2025.11337154",
       "title": "Task Offloading and Resource Allocation for Low-Latency Edge Computing in Industrial PONs",
       "count": 0,
-      "openalex": "https://openalex.org/W7124981314"
+      "openalex": "https://openalex.org/W7124981314",
+      "yearly": []
     },
     "23": {
       "doi": "10.1109/LWC.2026.3684964",
       "title": "UAV-Enabled Multi-Tier Mobile Edge Computing for Heterogeneous Dual-Source Multi-Modal Tasks",
       "count": 1,
-      "openalex": "https://openalex.org/W7154720392"
+      "openalex": "https://openalex.org/W7154720392",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 1
+        }
+      ]
     },
     "24": {
       "doi": "10.1109/TMC.2026.3725358",
       "title": "Self-Evolving Virtual Network Orchestration From Devices to Cloud Over Shared Infrastructure for Dynamic Services",
       "count": 1,
-      "openalex": "https://openalex.org/W7203840470"
+      "openalex": "https://openalex.org/W7203840470",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 1
+        }
+      ]
+    },
+    "25": {
+      "doi": "10.1109/TWC.2023.3260304",
+      "title": "Deep Reinforcement Learning Based Resource Allocation and Trajectory Planning in Integrated Sensing and Communications UAV Network",
+      "count": 220,
+      "openalex": "https://openalex.org/W4361029920",
+      "yearly": [
+        {
+          "year": 2026,
+          "cited_by_count": 103
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 73
+        },
+        {
+          "year": 2024,
+          "cited_by_count": 38
+        },
+        {
+          "year": 2023,
+          "cited_by_count": 6
+        }
+      ]
+    },
+    "26": {
+      "doi": "10.1109/TVT.2026.3765104",
+      "title": "Reinforcement Learning-Based User Pairing and Power Allocation for PASS-Enhanced NOMA-ISAC Networks",
+      "count": 0,
+      "openalex": "https://openalex.org/W7252683142",
+      "yearly": []
+    },
+    "27": {
+      "doi": "10.1109/INFOCOM59046.2026.11571452",
+      "title": "A Dynamic Service-to-Slice Co-Evolutionary Framework Without Prior Labels in Society 5.0",
+      "count": 0,
+      "openalex": "https://openalex.org/W7166547810",
+      "yearly": []
+    },
+    "28": {
+      "doi": "10.1109/ICC59461.2026.11587276",
+      "title": "Network Slicing in Integrated Sensing and Communication: A Flexible Multi-Domain Resource Allocation Scheme",
+      "count": 0,
+      "openalex": "https://openalex.org/W7168250266",
+      "yearly": []
+    },
+    "29": {
+      "doi": "10.1109/ICFEC69006.2026.00016",
+      "title": "UAV-Enabled Integrated Sensing, Semantic Communication, and Computation: Disaster-Oriented Edge Computing and Sensing",
+      "count": 0,
+      "openalex": "https://openalex.org/W7171655819",
+      "yearly": []
+    },
+    "30": {
+      "doi": null,
+      "title": "Joint Resource Allocation and Trajectory Planning in Air-Ground Collaborative Edge Computing Power Offloading Network",
+      "count": null,
+      "openalex": null,
+      "yearly": null
     }
   }
 }

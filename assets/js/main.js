@@ -185,6 +185,89 @@
     return [both(p.title), p.authors, both(p.venue), both(p.detail),
             p.year, p.algo, both(p.note)].join(' ').toLowerCase();
   }
+  // 把 detail 文本里的 DOI 转成可点击链接（先转义再替换纯 ASCII DOI，安全）
+  function linkifyDetail(text) {
+    var h = esc(text);
+    if (!text) return '';
+    return h.replace(/DOI\s+(10\.\d{4,9}\/[^\s<]+)/gi, function (m, doi) {
+      var clean = doi.replace(/[.)]+$/, '');
+      return 'DOI <a class="pub-doi" href="https://doi.org/' + clean + '" target="_blank" rel="noopener noreferrer">' + clean + '</a>';
+    });
+  }
+
+  /* --------------------------------------------- Google Scholar 风格引用统计图 */
+  // 数据源：OpenAlex（由 Actions 每日自动刷新 citations.json）。不用爬虫抓 Scholar，避免验证码与条款风险。
+  function renderCitationPanel() {
+    var box = $('#citation-panel');
+    if (!box) return;
+    var st = citationData && citationData.stats;
+    if (!st) { box.hidden = true; return; }
+    box.hidden = false;
+
+    var since = st.sinceYear || (new Date().getFullYear() - 5);
+    var years = Object.keys(st.byYear || {}).map(Number).sort(function (a, b) { return a - b; });
+    var vals = years.map(function (y) { return st.byYear[y] || 0; });
+    var rawMax = Math.max.apply(null, vals.concat([1]));
+    // 向上取整到 4 的倍数的整数刻度，让右侧网格线数字干净（类似 Scholar 的 0/55/110/165/220）
+    var step = Math.max(1, Math.ceil(rawMax / 4 / 5) * 5);
+    var niceMax = step * 4;
+
+    // SVG 柱状图：柱子在左，纵轴刻度在右（复刻 Google Scholar 版式）
+    var W = 560, H = 210, padL = 10, padR = 46, padT = 20, padB = 30;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var slot = plotW / (years.length || 1);
+    var barW = Math.min(40, slot * 0.56);
+    var base = padT + plotH;
+
+    var ticks = [0, 1, 2, 3, 4].map(function (i) { return i * step; });
+    var grid = ticks.map(function (t) {
+      var y = base - (t / niceMax) * plotH;
+      return '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR + 6) + '" y2="' + y.toFixed(1) +
+        '" class="gs-grid"/>' +
+        '<text x="' + (W - padR + 12) + '" y="' + (y + 4).toFixed(1) + '" class="gs-tick">' + t + '</text>';
+    }).join('');
+
+    var bars = years.map(function (y, i) {
+      var v = vals[i];
+      var bh = (v / niceMax) * plotH;
+      var cx = padL + slot * i + slot / 2;
+      var x = cx - barW / 2;
+      var by = base - bh;
+      var label = v + (lang === 'zh' ? ' 次被引（' : ' citations (') + y + (lang === 'zh' ? ' 年）' : ')');
+      return '<g class="gs-bar-group">' +
+        '<title>' + esc(label) + '</title>' +
+        '<rect x="' + x.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' +
+          Math.max(bh, v > 0 ? 1.5 : 0).toFixed(1) + '" class="gs-bar"/>' +
+        '<rect x="' + (cx - slot / 2).toFixed(1) + '" y="' + padT + '" width="' + slot.toFixed(1) + '" height="' + plotH + '" fill="transparent"/>' +
+        '<text x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" class="gs-year">' + y + '</text>' +
+        '</g>';
+    }).join('');
+
+    box.innerHTML =
+      '<div class="gs-left">' +
+        '<div class="gs-caption">' + (lang === 'zh' ? '引用统计' : 'Citation metrics') + '</div>' +
+        '<table class="gs-table">' +
+          '<thead><tr><th></th><th>' + (lang === 'zh' ? '总计' : 'All') + '</th>' +
+            '<th>Since ' + since + '</th></tr></thead>' +
+          '<tbody>' +
+            '<tr><td>' + (lang === 'zh' ? '被引次数' : 'Citations') + '</td><td class="gs-val">' + st.citations + '</td><td class="gs-val">' + st.citationsSince + '</td></tr>' +
+            '<tr><td>h-index</td><td class="gs-val">' + st.hIndex + '</td><td class="gs-val">' + st.hIndexSince + '</td></tr>' +
+            '<tr><td>i10-index</td><td class="gs-val">' + st.i10Index + '</td><td class="gs-val">' + st.i10IndexSince + '</td></tr>' +
+          '</tbody>' +
+        '</table>' +
+      '</div>' +
+      '<div class="gs-right">' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gs-chart" role="img" aria-label="' +
+          (lang === 'zh' ? '逐年引用柱状图' : 'Citations per year bar chart') + '">' + grid + bars + '</svg>' +
+        '<div class="gs-foot">' +
+          '<span>' + (lang === 'zh' ? '数据来源 ' : 'Source: ') +
+            '<a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a>' +
+            ' · ' + (lang === 'zh' ? '每日自动更新' : 'updated daily') + ' · ' + esc(citationData.updated) + '</span>' +
+          '<span>' + (lang === 'zh' ? '口径：本站已收录且被 OpenAlex 收录的论文（当前匹配 ' : 'Scope: listed papers indexed by OpenAlex (') +
+            (citationData.matched || 0) + (lang === 'zh' ? ' 篇），非 Google Scholar 数值' : '/' + (citationData.total || 0) + ' matched); not Google Scholar counts') + '</span>' +
+        '</div>' +
+      '</div>';
+  }
 
   function renderPublications() {
     var q = state.query.trim().toLowerCase();
@@ -224,6 +307,9 @@
             '" target="_blank" rel="noopener noreferrer" title="OpenAlex">' +
             (lang === 'zh' ? '被引 ' + cd.count + ' 次' : 'Cited by ' + cd.count) + '</a>';
         }
+        var linkHtml = p.link
+          ? ' · <a class="pub-doi" href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">' + (lang === 'zh' ? '全文 PDF' : 'PDF') + '</a>'
+          : '';
         return '<li class="pub-item">' +
           '<div class="pub-year">' + p.year + '</div>' +
           '<div class="pub-body">' +
@@ -231,7 +317,7 @@
               (p.algo ? '<span class="pub-algo">' + esc(p.algo) + '</span>' : '') + '</h3>' +
             '<p class="pub-authors">' + highlightAuthors(p.authors) + '</p>' +
             '<p class="pub-venue">' + esc(L(p.venue)) + '</p>' +
-            (L(p.detail) ? '<p class="pub-detail">' + esc(L(p.detail)) + '</p>' : '') +
+            ((L(p.detail) || linkHtml) ? '<p class="pub-detail">' + linkifyDetail(L(p.detail)) + linkHtml + '</p>' : '') +
             '<div class="pub-tags">' + roleTag + tags + citeTag + '</div>' +
             (L(p.note) ? '<p class="pub-note">' + esc(L(p.note)) + '</p>' : '') +
           '</div></li>';
@@ -363,6 +449,7 @@
     renderLinks();
     renderAbout();
     renderResearch();
+    renderCitationPanel();
     renderPublications();
     renderPatents();
     renderProjects();
