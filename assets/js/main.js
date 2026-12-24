@@ -110,7 +110,7 @@
     if (CFG.cvUrl) h += link(lang === 'zh' ? '简历' : 'CV', CFG.cvUrl, 'cv', { download: true });
     if (CFG.orcid)    h += link('ORCID', 'https://orcid.org/' + CFG.orcid, 'link');
     if (CFG.dblp)     h += link('DBLP', CFG.dblp, 'link');
-    if (CFG.homepage) h += link(lang === 'zh' ? '机构主页' : 'Homepage', CFG.homepage, 'link');
+    if (CFG.homepage) h += link(lang === 'zh' ? '学院个人主页' : 'College Homepage', CFG.homepage, 'link');
     if (CFG.phone)    h += link(CFG.phone, 'tel:' + CFG.phone.replace(/[^0-9+]/g, ''), 'phone');
     $('#profile-links').innerHTML = h;
   }
