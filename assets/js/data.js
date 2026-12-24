@@ -51,7 +51,7 @@ window.SITE_DATA = {
   news: [
     { date: { en: 'Dec 2026', zh: '2026.12' }, text: { en: 'Appointed Guest Editor for the Journal of Electronics & Information Technology.', zh: '担任《电子与信息学报》客座编辑。' } },
     { date: { en: 'Aug 2026', zh: '2026.08' }, text: { en: 'Joined Taiyuan University of Technology as a Lecturer at the College of Artificial Intelligence.', zh: '入职太原理工大学人工智能学院，任讲师。' } },
-    { date: { en: '2026', zh: '2026' }, text: { en: 'Received the USTB Outstanding Doctoral Dissertation Award (the only recipient in the school).', zh: '获北京科技大学优秀博士毕业论文（学院唯一）。' } },
+    { date: { en: 'Jun 2026', zh: '2026.06' }, text: { en: 'Awarded the Ph.D. degree in Engineering from the University of Science and Technology Beijing, and received the USTB Outstanding Doctoral Dissertation Award (the only recipient in the school).', zh: '获北京科技大学工学博士学位，并获北京科技大学优秀博士毕业论文（学院唯一）。' } },
     { date: { en: '2025', zh: '2025' }, text: { en: 'Received the National Scholarship for Doctoral Students and a nomination for the USTB Top-10 Academic Star.', zh: '获博士研究生国家奖学金，并获北京科技大学研究生十佳学术之星提名奖。' } }
   ],
 
