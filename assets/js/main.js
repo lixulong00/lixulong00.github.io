@@ -366,11 +366,16 @@
         var hasIfInDetail = /IF\s*\d/.test(L(p.detail) || '');
         var ifTag = (jif !== null && !hasIfInDetail)
           ? '<span class="tag if-tag">IF ' + jif + '</span>' : '';
+        var isCnPaper = (p.tags || []).some(function (t) { return t.kind === 'cn'; });
+        var mainTitle = (lang === 'zh' && isCnPaper) ? p.title.zh : p.title.en;
+        var subTitle = (lang === 'zh' && p.title.zh !== mainTitle) ? p.title.zh : '';
+        if (lang === 'zh' && isCnPaper && p.title.en !== mainTitle) subTitle = p.title.en;
         return '<li class="pub-item">' +
           '<div class="pub-year">' + p.year + '</div>' +
           '<div class="pub-body">' +
-            '<h3 class="pub-title">' + esc(L(p.title)) +
+            '<h3 class="pub-title">' + esc(mainTitle) +
               (p.algo ? '<span class="pub-algo">' + esc(p.algo) + '</span>' : '') + '</h3>' +
+            (subTitle ? '<p class="pub-title-sub">' + esc(subTitle) + '</p>' : '') +
             '<p class="pub-authors">' + highlightAuthors(p.authors) + '</p>' +
             '<p class="pub-venue">' + esc(L(p.venue)) + '</p>' +
             ((L(p.detail) || linkHtml) ? '<p class="pub-detail">' + linkifyDetail(L(p.detail)) + linkHtml + '</p>' : '') +
