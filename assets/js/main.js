@@ -229,6 +229,16 @@
     return arr;
   }
   // 把 detail 文本里的 DOI 转成可点击链接（先转义再替换纯 ASCII DOI，安全）
+  function pubPaperUrl(p, cd) {
+    if (p.link) return p.link;
+    var detailText = typeof p.detail === 'string' ? p.detail : (p.detail && (p.detail.en || p.detail.zh)) || '';
+    var m = detailText.match(/10\.\d{4,9}\/[^\s·,;]+/i);
+    if (m) return 'https://doi.org/' + m[0].replace(/[.,;)]+$/g, '');
+    if (cd && cd.doi) return 'https://doi.org/' + cd.doi;
+    if (cd && cd.openalex) return cd.openalex;
+    return 'https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title.en);
+  }
+
   function linkifyDetail(text) {
     var h = esc(text);
     if (!text) return '';
@@ -370,12 +380,14 @@
         var mainTitle = (lang === 'zh' && isCnPaper) ? p.title.zh : p.title.en;
         var subTitle = (lang === 'zh' && p.title.zh !== mainTitle) ? p.title.zh : '';
         if (lang === 'zh' && isCnPaper && p.title.en !== mainTitle) subTitle = p.title.en;
+        var paperUrl = pubPaperUrl(p, cd);
+        var paperLinkAttrs = ' href="' + esc(paperUrl) + '" target="_blank" rel="noopener noreferrer"';
         return '<li class="pub-item">' +
           '<div class="pub-year">' + p.year + '</div>' +
           '<div class="pub-body">' +
-            '<h3 class="pub-title">' + esc(mainTitle) +
+            '<h3 class="pub-title"><a class="pub-title-link"' + paperLinkAttrs + '>' + esc(mainTitle) + '</a>' +
               (p.algo ? '<span class="pub-algo">' + esc(p.algo) + '</span>' : '') + '</h3>' +
-            (subTitle ? '<p class="pub-title-sub">' + esc(subTitle) + '</p>' : '') +
+            (subTitle ? '<p class="pub-title-sub"><a class="pub-title-link"' + paperLinkAttrs + '>' + esc(subTitle) + '</a></p>' : '') +
             '<p class="pub-authors">' + highlightAuthors(p.authors) + '</p>' +
             '<p class="pub-venue">' + esc(L(p.venue)) + '</p>' +
             ((L(p.detail) || linkHtml) ? '<p class="pub-detail">' + linkifyDetail(L(p.detail)) + linkHtml + '</p>' : '') +

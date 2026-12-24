@@ -267,7 +267,7 @@ window.SITE_DATA = {
       title: { en: 'Computation Offloading Scheme for Multi-UAV-RIS Cooperative MEC Networks', zh: '多 UAV-RIS 协作辅助的 MEC 网络计算卸载方案' },
       authors: '李旭龙, 高子慧, 霍佳皓, 皇甫伟',
       venue: { en: 'Journal of Xidian University', zh: '《西安电子科技大学学报》' },
-      detail: { en: 'vol. 52, no. 6, Dec. 2025 (in Chinese)', zh: '第 52 卷第 6 期，2025 年 12 月（中文核心）' },
+      detail: { en: 'vol. 52, no. 6, pp. 58–69, Dec. 2025 (in Chinese) · DOI 10.19665/j.issn1001-2400.20250903', zh: '第 52 卷第 6 期，pp. 58–69，2025 年 12 月（中文核心）· DOI 10.19665/j.issn1001-2400.20250903' },
       tags: [{ en: 'Chinese Core Journal', zh: '中文核心期刊', kind: 'cn' }],
       note: {
         en: 'Collaborative-game Shapley credit assignment enables distributed cooperation among multiple UAV-RIS units to minimize task offloading latency.',
