@@ -431,8 +431,8 @@
     var granted = D.patents.filter(function (p) { return p.status === 'granted'; }).length;
     var pending = D.patents.length - granted;
     $('#patent-summary').textContent = lang === 'zh'
-      ? '博士在读期间申请专利 ' + D.patents.length + ' 项，其中已授权 ' + granted + ' 项、申请受理 ' + pending + ' 项，集中于无人机安全通信、通感一体化资源分配与强化学习网络配置。'
-      : D.patents.length + ' patents filed during doctoral study: ' + granted + ' granted and ' + pending +
+      ? '共申请专利 ' + D.patents.length + ' 项，其中已授权 ' + granted + ' 项、申请受理 ' + pending + ' 项，集中于无人机安全通信、通感一体化资源分配与强化学习网络配置。'
+      : 'A total of ' + D.patents.length + ' patents filed: ' + granted + ' granted and ' + pending +
         ' under examination, covering UAV secure communications, ISAC resource allocation and RL-based network configuration.';
 
     $('#patent-list').innerHTML = D.patents.map(function (p) {
