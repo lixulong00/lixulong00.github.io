@@ -3,10 +3,12 @@
    从 OpenAlex 官方 API 抓取本站论文的被引次数与逐年引用分布，
    生成 assets/js/citations.json（供逐篇「被引 X 次」标签与 Scholar 风格统计图使用）
    --------------------------------------------------------------------------
-   - 无第三方依赖，Node 18+ 内置 fetch（含限流重试）
-   - 有 DOI 的走批量 filter=doi:...；没有 DOI 的用标题检索 + 标题校验
+   - 无第三方依赖，Node 18+ 内置 fetch（含限流重试与单篇降级重查）
+   - 有 DOI 的走批量 filter=doi:...；未命中的用标题检索 + 标题校验
    - 只统计本站 data.js 中已确认的论文，绝不使用作者档案聚合（同名消歧不可靠）
-   - 由 .github/workflows/deploy.yml 在每次部署 / 每天定时调用
+   - 防倒退保护：任何一篇本次抓取失败时，保留上一份 citations.json 中该篇旧数据
+     （count 与 yearly 一并保留），绝不把部分失败的结果覆盖成 null
+   - 由 .github/workflows/deploy.yml 在每次部署 / 每天定时调用并自动提交
    - h-index / i10-index / Since YYYY（近五年滚动窗口）由 counts_by_year 精确计算
    ========================================================================== */
 'use strict';
@@ -26,6 +28,14 @@ global.window = {};
 require(DATA);
 const pubs = window.SITE_DATA.publications;
 
+let prevData = null;
+try {
+  if (fs.existsSync(OUT)) prevData = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+} catch (e) {
+  console.warn('Could not parse existing citations.json for fallback:', e.message);
+}
+const prevPapers = (prevData && prevData.papers) || {};
+
 function detailText(p) {
   const d = p.detail;
   if (!d) return '';
@@ -33,7 +43,7 @@ function detailText(p) {
   return [d.en, d.zh].filter(Boolean).join(' ');
 }
 function extractDoi(p) {
-  const m = detailText(p).match(/DOI\s+([^\s,·'"]+)/i);
+  const m = detailText(p).match(/DOI\s*(10\.\d{4,9}\/[^\s,·'"）)]+)/i);
   return m ? m[1].replace(/[.)]+$/, '') : null;
 }
 function cleanDoi(d) {
@@ -63,17 +73,47 @@ function titleMatch(a, b) {
   return 1 - lev(x, y) / Math.max(x.length, y.length) > 0.88;
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function get(url, attempt) {
-  attempt = attempt || 1;
-  const r = await fetch(url, {
-    headers: { 'User-Agent': 'academic-homepage/1.0 (mailto:' + MAILTO + ')' }
-  });
-  if ((r.status === 429 || r.status >= 500) && attempt <= 3) {
-    await sleep(3000 * attempt);
-    return get(url, attempt + 1);
+async function get(url, maxAttempts) {
+  maxAttempts = maxAttempts || 5;
+  let lastErr = null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const r = await fetch(url, {
+        headers: { 'User-Agent': 'academic-homepage/1.0 (mailto:' + MAILTO + ')' }
+      });
+      if (r.ok) return await r.json();
+      lastErr = new Error('HTTP ' + r.status);
+      if (r.status !== 429 && r.status < 500) throw lastErr; // 非限流 4xx 不重试
+    } catch (e) {
+      lastErr = e;
+    }
+    if (attempt < maxAttempts) {
+      const waitMs = Math.min(45000, 4000 * Math.pow(2, attempt - 1));
+      console.warn(`  retry ${attempt}/${maxAttempts - 1} after ${lastErr.message}, wait ${waitMs}ms`);
+      await sleep(waitMs);
+    }
   }
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  return r.json();
+  throw lastErr || new Error('fetch failed');
+}
+
+function applyWork(v, w) {
+  v.count = w.cited_by_count ?? null;
+  v.openalex = w.id;
+  v.doi = v.doi || cleanDoi(w.doi) || null;
+  v.yearly = w.counts_by_year || [];
+}
+
+function restorePrev(rank, v) {
+  const pv = prevPapers[rank];
+  if (!pv || typeof pv.count !== 'number') return false;
+  // 仅在标题一致时复用旧值，避免 data.js 重排 rank 后串数据
+  if (pv.title && !titleMatch(pv.title, v.title)) return false;
+  v.count = pv.count;
+  v.openalex = pv.openalex || null;
+  v.doi = v.doi || pv.doi || null;
+  v.yearly = pv.yearly || [];
+  v.retained = true;
+  return true;
 }
 
 function hIndex(counts) {
@@ -86,50 +126,77 @@ function hIndex(counts) {
 async function main() {
   const byRank = {};
   pubs.forEach(p => {
-    byRank[p.rank] = { doi: extractDoi(p), title: p.title.en, count: null, openalex: null, yearly: null };
+    const isCn = (p.tags || []).some(t => t.kind === 'cn');
+    byRank[p.rank] = {
+      doi: extractDoi(p),
+      title: p.title.en,
+      altTitle: isCn ? p.title.zh : null,
+      count: null,
+      openalex: null,
+      yearly: null
+    };
   });
 
-  // 1) 批量 DOI 查询（每批 25 个）
+  // 1) 批量 DOI 查询（每批 15 个，降低单批失败波及面）
   const doiEntries = Object.entries(byRank).filter(([, v]) => v.doi);
   console.log('DOI lookups:', doiEntries.length, '| title lookups:', pubs.length - doiEntries.length);
-  for (let i = 0; i < doiEntries.length; i += 25) {
-    const chunk = doiEntries.slice(i, i + 25);
+  for (let i = 0; i < doiEntries.length; i += 15) {
+    const chunk = doiEntries.slice(i, i + 15);
     const filter = 'doi:' + chunk.map(([, v]) => cleanDoi(v.doi)).join('|');
     try {
-      const d = await get(`${API}?filter=${filter}&per-page=50&select=${SELECT}&mailto=${MAILTO}`);
+      const d = await get(`${API}?filter=${encodeURIComponent(filter)}&per-page=50&select=${SELECT}&mailto=${MAILTO}`);
       const map = new Map((d.results || []).map(w => [cleanDoi(w.doi), w]));
       chunk.forEach(([rank, v]) => {
         const w = map.get(cleanDoi(v.doi));
-        if (w) { v.count = w.cited_by_count ?? null; v.openalex = w.id; v.yearly = w.counts_by_year || []; }
+        if (w) applyWork(v, w);
       });
-    } catch (e) { console.warn('  DOI batch failed:', e.message); }
-    await sleep(300);
+    } catch (e) { console.warn('  DOI batch failed (will fallback):', e.message); }
+    await sleep(400);
+  }
+
+  // 1b) 批量未命中的 DOI 逐篇降级查询（避免整批限流失败导致大量 null）
+  for (const [rank, v] of doiEntries) {
+    if (v.count !== null) continue;
+    try {
+      const filter = 'doi:' + cleanDoi(v.doi);
+      const d = await get(`${API}?filter=${encodeURIComponent(filter)}&per-page=5&select=${SELECT}&mailto=${MAILTO}`, 3);
+      if (d.results && d.results.length) applyWork(v, d.results[0]);
+    } catch (e) { console.warn('  single DOI lookup failed rank ' + rank + ':', e.message); }
+    await sleep(350);
   }
 
   // 2) 无 DOI / 未命中者用标题检索，并做严格标题校验避免误匹配
   for (const [rank, v] of Object.entries(byRank)) {
     if (v.count !== null) continue;
     try {
-      let d = await get(`${API}?filter=title.search:${encodeURIComponent(v.title)}&per-page=5&select=${SELECT}&mailto=${MAILTO}`);
-      let hit = (d.results || []).find(w => titleMatch(v.title, w.title));
-      if (!hit) {
-        d = await get(`${API}?search=${encodeURIComponent(v.title)}&per-page=5&select=${SELECT}&mailto=${MAILTO}`);
-        hit = (d.results || []).find(w => titleMatch(v.title, w.title));
+      let hit = null;
+      for (const t of [v.title, v.altTitle].filter(Boolean)) {
+        let d = await get(`${API}?filter=title.search:${encodeURIComponent(t)}&per-page=5&select=${SELECT}&mailto=${MAILTO}`, 3);
+        hit = (d.results || []).find(w => titleMatch(t, w.title));
+        if (!hit) {
+          d = await get(`${API}?search=${encodeURIComponent(t)}&per-page=5&select=${SELECT}&mailto=${MAILTO}`, 3);
+          hit = (d.results || []).find(w => titleMatch(t, w.title));
+        }
+        if (hit) break;
+        await sleep(300);
       }
-      if (hit) {
-        v.count = hit.cited_by_count ?? null;
-        v.openalex = hit.id;
-        v.doi = v.doi || cleanDoi(hit.doi) || null;
-        v.yearly = hit.counts_by_year || [];
-      }
+      if (hit) applyWork(v, hit);
     } catch (e) { console.warn('  title lookup failed rank ' + rank + ':', e.message); }
-    await sleep(300);
+    await sleep(350);
+  }
+
+  // 2b) 防倒退保护：仍无数据的论文回退到上一份 citations.json 的旧值（含 yearly）
+  let retainedCount = 0;
+  for (const [rank, v] of Object.entries(byRank)) {
+    if (v.count === null && restorePrev(rank, v)) retainedCount++;
+    delete v.altTitle;
   }
 
   const vals = Object.values(byRank);
   const matched = vals.filter(v => v.count !== null).length;
-  if (matched === 0 && fs.existsSync(OUT)) {
+  if (matched === 0) {
     console.warn('No matches at all; keeping existing citations.json untouched.');
+    if (prevData) fs.writeFileSync(OUT, JSON.stringify(prevData, null, 2) + '\n');
     return;
   }
 
@@ -179,7 +246,7 @@ async function main() {
     papers: byRank
   };
   fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
-  console.log(`matched ${matched}/${pubs.length}, citations=${stats.citations} (Since ${sinceYear}: ${stats.citationsSince}), h=${stats.hIndex} (Since: ${stats.hIndexSince}), i10=${stats.i10Index} (Since: ${stats.i10IndexSince})`);
+  console.log(`matched ${matched}/${pubs.length} (retained from previous: ${retainedCount}), citations=${stats.citations} (Since ${sinceYear}: ${stats.citationsSince}), h=${stats.hIndex} (Since: ${stats.hIndexSince}), i10=${stats.i10Index} (Since: ${stats.i10IndexSince})`);
   console.log('byYear:', JSON.stringify(byYear));
   const miss = Object.entries(byRank).filter(([, v]) => v.count === null).map(([r]) => r);
   if (miss.length) console.log('unmatched ranks:', miss.join(', '));

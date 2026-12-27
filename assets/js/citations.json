@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-27",
   "source": "OpenAlex",
   "sourceUrl": "https://openalex.org/",
   "total": 30,
   "matched": 26,
-  "totalCitations": 462,
+  "totalCitations": 464,
   "stats": {
     "sinceYear": 2021,
-    "citations": 462,
-    "citationsSince": 462,
+    "citations": 464,
+    "citationsSince": 464,
     "hIndex": 9,
     "hIndexSince": 9,
     "i10Index": 9,
@@ -18,7 +18,7 @@
       "2023": 8,
       "2024": 55,
       "2025": 144,
-      "2026": 255
+      "2026": 257
     }
   },
   "papers": {
@@ -147,7 +147,7 @@
       ]
     },
     "9": {
-      "doi": null,
+      "doi": "10.19665/j.issn1001-2400.20250903",
       "title": "Computation Offloading Scheme for Multi-UAV-RIS Cooperative MEC Networks",
       "count": null,
       "openalex": null,
@@ -270,12 +270,12 @@
     "18": {
       "doi": "10.3390/drones8110647",
       "title": "UAV-Enabled Diverse Data Collection via Integrated Sensing and Communication Functions Based on Deep Reinforcement Learning",
-      "count": 6,
+      "count": 7,
       "openalex": "https://openalex.org/W4404107899",
       "yearly": [
         {
           "year": 2026,
-          "cited_by_count": 3
+          "cited_by_count": 4
         },
         {
           "year": 2025,
@@ -343,12 +343,12 @@
     "25": {
       "doi": "10.1109/TWC.2023.3260304",
       "title": "Deep Reinforcement Learning Based Resource Allocation and Trajectory Planning in Integrated Sensing and Communications UAV Network",
-      "count": 220,
+      "count": 221,
       "openalex": "https://openalex.org/W4361029920",
       "yearly": [
         {
           "year": 2026,
-          "cited_by_count": 103
+          "cited_by_count": 104
         },
         {
           "year": 2025,
