@@ -4,12 +4,12 @@
   "sourceUrl": "https://scholar.google.com/citations?user=wIKP4g4AAAAJ",
   "partial": true,
   "total": 30,
-  "matched": 20,
-  "totalCitations": 529,
+  "matched": 28,
+  "totalCitations": 532,
   "stats": {
     "sinceYear": 2021,
-    "citations": 529,
-    "citationsSince": 529,
+    "citations": 532,
+    "citationsSince": 532,
     "hIndex": 10,
     "hIndexSince": 10,
     "i10Index": 10,
@@ -315,8 +315,8 @@
     "21": {
       "doi": "10.1109/ucom62433.2024.10695934",
       "title": "UAV-RIS Assisted AoI Minimization in IoT Networks: A Reinforcement Learning Approach",
-      "count": null,
-      "link": null,
+      "count": 1,
+      "link": "https://scholar.google.com/scholar?cites=8415784736040233338",
       "openalexCount": 1,
       "yearly": [
         {
@@ -328,16 +328,16 @@
     "22": {
       "doi": "10.1109/ucom67224.2025.11337154",
       "title": "Task Offloading and Resource Allocation for Low-Latency Edge Computing in Industrial PONs",
-      "count": null,
-      "link": null,
+      "count": 0,
+      "link": "https://scholar.google.com/scholar?q=Task%20Offloading%20and%20Resource%20Allocation%20for%20Low-Latency%20Edge%20Computing%20in%20Industrial%20PONs",
       "openalexCount": 0,
       "yearly": []
     },
     "23": {
       "doi": "10.1109/LWC.2026.3684964",
       "title": "UAV-Enabled Multi-Tier Mobile Edge Computing for Heterogeneous Dual-Source Multi-Modal Tasks",
-      "count": null,
-      "link": null,
+      "count": 1,
+      "link": "https://scholar.google.com/scholar?cites=4698688242059640262",
       "openalexCount": 1,
       "yearly": [
         {
@@ -349,8 +349,8 @@
     "24": {
       "doi": "10.1109/TMC.2026.3725358",
       "title": "Self-Evolving Virtual Network Orchestration From Devices to Cloud Over Shared Infrastructure for Dynamic Services",
-      "count": null,
-      "link": null,
+      "count": 1,
+      "link": "https://scholar.google.com/scholar?cites=4001435219512054664",
       "openalexCount": 1,
       "yearly": [
         {
@@ -387,32 +387,32 @@
     "26": {
       "doi": "10.1109/TVT.2026.3765104",
       "title": "Reinforcement Learning-Based User Pairing and Power Allocation for PASS-Enhanced NOMA-ISAC Networks",
-      "count": null,
-      "link": null,
+      "count": 0,
+      "link": "https://scholar.google.com/scholar?q=Reinforcement%20Learning-Based%20User%20Pairing%20and%20Power%20Allocation%20for%20PASS-Enhanced%20NOMA-ISAC%20Networks",
       "openalexCount": 0,
       "yearly": []
     },
     "27": {
       "doi": "10.1109/INFOCOM59046.2026.11571452",
       "title": "A Dynamic Service-to-Slice Co-Evolutionary Framework Without Prior Labels in Society 5.0",
-      "count": null,
-      "link": null,
+      "count": 0,
+      "link": "https://scholar.google.com/scholar?q=A%20Dynamic%20Service-to-Slice%20Co-Evolutionary%20Framework%20Without%20Prior%20Labels%20in%20Society%205.0",
       "openalexCount": 0,
       "yearly": []
     },
     "28": {
       "doi": "10.1109/ICC59461.2026.11587276",
       "title": "Network Slicing in Integrated Sensing and Communication: A Flexible Multi-Domain Resource Allocation Scheme",
-      "count": null,
-      "link": null,
+      "count": 0,
+      "link": "https://scholar.google.com/scholar?q=Network%20Slicing%20in%20Integrated%20Sensing%20and%20Communication%3A%20A%20Flexible%20Multi-Domain%20Resource%20Allocation%20Scheme",
       "openalexCount": 0,
       "yearly": []
     },
     "29": {
       "doi": "10.1109/ICFEC69006.2026.00016",
       "title": "UAV-Enabled Integrated Sensing, Semantic Communication, and Computation: Disaster-Oriented Edge Computing and Sensing",
-      "count": null,
-      "link": null,
+      "count": 0,
+      "link": "https://scholar.google.com/scholar?q=UAV-Enabled%20Integrated%20Sensing%2C%20Semantic%20Communication%2C%20and%20Computation%3A%20Disaster-Oriented%20Edge%20Computing%20and%20Sensing",
       "openalexCount": 0,
       "yearly": []
     },
