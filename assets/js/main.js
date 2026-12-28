@@ -135,7 +135,8 @@
       { n: D.projects.length,              en: 'National projects',    zh: '国家级项目' }
     ];
     if (citationData) {
-      stats.push({ n: citationData.totalCitations, en: 'Citations (OpenAlex)', zh: '累计被引 (OpenAlex)' });
+      var cSrc = citationData.source || 'OpenAlex';
+      stats.push({ n: citationData.totalCitations, en: 'Citations (' + cSrc + ')', zh: '累计被引 (' + cSrc + ')' });
     }
     $('#stats').innerHTML = stats.map(function (s) {
       return '<div class="stat"><span class="stat-num">' + esc(s.n) + '</span>' +
@@ -313,11 +314,17 @@
         '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gs-chart" role="img" aria-label="' +
           (lang === 'zh' ? '逐年引用柱状图' : 'Citations per year bar chart') + '">' + grid + bars + '</svg>' +
         '<div class="gs-foot">' +
-          '<span>' + (lang === 'zh' ? '数据来源 ' : 'Source: ') +
-            '<a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a>' +
-            ' · ' + (lang === 'zh' ? '每日自动更新' : 'updated daily') + ' · ' + esc(citationData.updated) + '</span>' +
-          '<span>' + (lang === 'zh' ? '口径：本站已收录且被 OpenAlex 收录的论文（当前匹配 ' : 'Scope: listed papers indexed by OpenAlex (') +
-            (citationData.matched || 0) + (lang === 'zh' ? ' 篇），非 Google Scholar 数值' : '/' + (citationData.total || 0) + ' matched); not Google Scholar counts') + '</span>' +
+          (citationData.source === 'Google Scholar'
+            ? '<span>' + (lang === 'zh' ? '数据来源 ' : 'Source: ') +
+              '<a href="https://scholar.google.com/citations?user=' + esc(CFG.scholarId) + '" target="_blank" rel="noopener noreferrer">Google Scholar</a>' +
+              ' · ' + (lang === 'zh' ? '更新于 ' : 'updated ') + esc(citationData.updated) + '</span>' +
+              '<span>' + (lang === 'zh' ? '口径：Google Scholar 个人档案收录论文的逐篇被引数（本站匹配 ' : 'Scope: per-paper Google Scholar profile counts (') +
+                (citationData.matched || 0) + (lang === 'zh' ? ' 篇），非每日自动抓取' : '/' + (citationData.total || 0) + ' matched on site; manual import)') + '</span>'
+            : '<span>' + (lang === 'zh' ? '数据来源 ' : 'Source: ') +
+              '<a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a>' +
+              ' · ' + (lang === 'zh' ? '每日自动更新' : 'updated daily') + ' · ' + esc(citationData.updated) + '</span>' +
+              '<span>' + (lang === 'zh' ? '口径：本站已收录且被 OpenAlex 收录的论文（当前匹配 ' : 'Scope: listed papers indexed by OpenAlex (') +
+                (citationData.matched || 0) + (lang === 'zh' ? ' 篇），非 Google Scholar 数值' : '/' + (citationData.total || 0) + ' matched); not Google Scholar counts') + '</span>') +
         '</div>' +
       '</div>';
   }
@@ -364,9 +371,10 @@
           : '<span class="tag role">' + esc(L(p.authorPos)) + '</span>';
         var citeTag = '';
         var cd = citationData && citationData.papers[p.rank];
-        if (cd && cd.count !== null) {
-          citeTag = '<a class="tag cited" href="' + esc(cd.openalex || 'https://openalex.org/') +
-            '" target="_blank" rel="noopener noreferrer" title="OpenAlex">' +
+        if (cd && cd.count !== null && cd.count !== undefined) {
+          var cTitle = (citationData && citationData.source) || 'OpenAlex';
+          citeTag = '<a class="tag cited" href="' + esc(cd.link || cd.openalex || (cTitle === 'Google Scholar' ? 'https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title.en) : 'https://openalex.org/')) +
+            '" target="_blank" rel="noopener noreferrer" title="' + esc(cTitle) + '">' +
             (lang === 'zh' ? '被引 ' + cd.count + ' 次' : 'Cited by ' + cd.count) + '</a>';
         }
         var linkHtml = p.link
@@ -429,13 +437,22 @@
     if (credit) {
       if (citationData) {
         credit.hidden = false;
-        credit.innerHTML = lang === 'zh'
-          ? '引用数据来自 <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a>，更新于 ' +
-            esc(citationData.updated) + '（已匹配 ' + citationData.matched + '/' + citationData.total +
-            ' 篇）；统计口径与 Google Scholar 不同，此处仅汇总本站已收录论文的被引次数。'
-          : 'Citation data from <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a>, updated ' +
-            esc(citationData.updated) + ' (' + citationData.matched + '/' + citationData.total +
-            ' papers matched). Coverage differs from Google Scholar; only publications listed on this site are counted.';
+        var scholarUrl = 'https://scholar.google.com/citations?user=' + encodeURIComponent(CFG.scholarId || '');
+        credit.innerHTML = citationData.source === 'Google Scholar'
+          ? (lang === 'zh'
+              ? '引用数据来自 <a href="' + scholarUrl + '" target="_blank" rel="noopener noreferrer">Google Scholar 个人主页</a>，导入于 ' +
+                esc(citationData.updated) + '（匹配本站 ' + citationData.matched + '/' + citationData.total +
+                ' 篇）；因 Google 反爬限制， Scholar 数值由本人页面快照导入，非爬虫每日抓取。'
+              : 'Citation data from <a href="' + scholarUrl + '" target="_blank" rel="noopener noreferrer">Google Scholar profile</a>, imported ' +
+                esc(citationData.updated) + ' (' + citationData.matched + '/' + citationData.total +
+                ' papers on this site matched). Imported from saved profile pages due to Scholar anti-bot restrictions.')
+          : (lang === 'zh'
+              ? '引用数据来自 <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a>，更新于 ' +
+                esc(citationData.updated) + '（已匹配 ' + citationData.matched + '/' + citationData.total +
+                ' 篇）；统计口径与 Google Scholar 不同，此处仅汇总本站已收录论文的被引次数。'
+              : 'Citation data from <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a>, updated ' +
+                esc(citationData.updated) + ' (' + citationData.matched + '/' + citationData.total +
+                ' papers matched). Coverage differs from Google Scholar; only publications listed on this site are counted.');
       } else {
         credit.hidden = true;
         credit.textContent = '';

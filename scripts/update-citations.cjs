@@ -124,6 +124,12 @@ function hIndex(counts) {
 }
 
 async function main() {
+  // 若当前 citations.json 已切换为 Google Scholar 口径，不自动用 OpenAlex 覆盖
+  if (prevData && prevData.source === 'Google Scholar') {
+    console.log('citations.json is sourced from Google Scholar (imported from saved profile HTML). Skipping OpenAlex auto-refresh.');
+    return;
+  }
+
   const byRank = {};
   pubs.forEach(p => {
     const isCn = (p.tags || []).some(t => t.kind === 'cn');
