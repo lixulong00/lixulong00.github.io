@@ -136,7 +136,11 @@
     ];
     if (citationData) {
       var cSrc = citationData.source || 'OpenAlex';
-      stats.push({ n: citationData.totalCitations, en: 'Citations (' + cSrc + ')', zh: '累计被引 (' + cSrc + ')' });
+      if (cSrc === 'Google Scholar' && citationData.partial) {
+        stats.push({ n: citationData.totalCitations, en: 'Citations (Scholar, partial)', zh: '累计被引 (Scholar 已核实)' });
+      } else {
+        stats.push({ n: citationData.totalCitations, en: 'Citations (' + cSrc + ')', zh: '累计被引 (' + cSrc + ')' });
+      }
     }
     $('#stats').innerHTML = stats.map(function (s) {
       return '<div class="stat"><span class="stat-num">' + esc(s.n) + '</span>' +
@@ -311,15 +315,19 @@
         '</table>' +
       '</div>' +
       '<div class="gs-right">' +
-        '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gs-chart" role="img" aria-label="' +
-          (lang === 'zh' ? '逐年引用柱状图' : 'Citations per year bar chart') + '">' + grid + bars + '</svg>' +
+        (years.length
+          ? '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gs-chart" role="img" aria-label="' +
+            (lang === 'zh' ? '逐年引用柱状图' : 'Citations per year bar chart') + '">' + grid + bars + '</svg>'
+          : '<div class="gs-chart-note">' + (lang === 'zh'
+              ? '当前为 Google Scholar 逐篇检索模式：汇总已核实论文的被引次数、h-index 与 i10-index。<br>逐年引用分布以个人 Scholar 档案页数据为准。'
+              : 'Google Scholar per-paper mode: sums citations, h-index and i10-index of verified papers. Yearly breakdown requires the profile snapshot.') + '</div>') +
         '<div class="gs-foot">' +
           (citationData.source === 'Google Scholar'
             ? '<span>' + (lang === 'zh' ? '数据来源 ' : 'Source: ') +
               '<a href="https://scholar.google.com/citations?user=' + esc(CFG.scholarId) + '" target="_blank" rel="noopener noreferrer">Google Scholar</a>' +
               ' · ' + (lang === 'zh' ? '更新于 ' : 'updated ') + esc(citationData.updated) + '</span>' +
-              '<span>' + (lang === 'zh' ? '口径：Google Scholar 个人档案收录论文的逐篇被引数（本站匹配 ' : 'Scope: per-paper Google Scholar profile counts (') +
-                (citationData.matched || 0) + (lang === 'zh' ? ' 篇），非每日自动抓取' : '/' + (citationData.total || 0) + ' matched on site; manual import)') + '</span>'
+              '<span>' + (lang === 'zh' ? '口径：Google Scholar 逐篇检索的被引数（已核实 ' : 'Scope: per-paper Google Scholar citation counts (') +
+                (citationData.matched || 0) + (lang === 'zh' ? '/' + (citationData.total || 0) + ' 篇' + (citationData.partial ? '，其余核对中' : '') + '）' : '/' + (citationData.total || 0) + ' verified' + (citationData.partial ? ', rest pending)' : ')')) + '</span>'
             : '<span>' + (lang === 'zh' ? '数据来源 ' : 'Source: ') +
               '<a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a>' +
               ' · ' + (lang === 'zh' ? '每日自动更新' : 'updated daily') + ' · ' + esc(citationData.updated) + '</span>' +
@@ -440,12 +448,14 @@
         var scholarUrl = 'https://scholar.google.com/citations?user=' + encodeURIComponent(CFG.scholarId || '');
         credit.innerHTML = citationData.source === 'Google Scholar'
           ? (lang === 'zh'
-              ? '引用数据来自 <a href="' + scholarUrl + '" target="_blank" rel="noopener noreferrer">Google Scholar 个人主页</a>，导入于 ' +
-                esc(citationData.updated) + '（匹配本站 ' + citationData.matched + '/' + citationData.total +
-                ' 篇）；因 Google 反爬限制， Scholar 数值由本人页面快照导入，非爬虫每日抓取。'
-              : 'Citation data from <a href="' + scholarUrl + '" target="_blank" rel="noopener noreferrer">Google Scholar profile</a>, imported ' +
-                esc(citationData.updated) + ' (' + citationData.matched + '/' + citationData.total +
-                ' papers on this site matched). Imported from saved profile pages due to Scholar anti-bot restrictions.')
+              ? '引用数据来自 <a href="' + scholarUrl + '" target="_blank" rel="noopener noreferrer">Google Scholar</a> 逐篇检索核实，更新于 ' +
+                esc(citationData.updated) + '（已核实 ' + citationData.matched + '/' + citationData.total + ' 篇' +
+                (citationData.partial ? '，其余核对中；上方汇总仅统计已核实的 ' + citationData.matched + ' 篇' : '') +
+                '）；点击「被引 X 次」可在 Google Scholar 查看引用该文的文献。'
+              : 'Citation counts verified per paper on <a href="' + scholarUrl + '" target="_blank" rel="noopener noreferrer">Google Scholar</a>, updated ' +
+                esc(citationData.updated) + ' (' + citationData.matched + '/' + citationData.total + ' papers verified' +
+                (citationData.partial ? '; totals above sum verified papers only' : '') +
+                '). Click a "Cited by X" badge to view citing articles on Google Scholar.')
           : (lang === 'zh'
               ? '引用数据来自 <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a>，更新于 ' +
                 esc(citationData.updated) + '（已匹配 ' + citationData.matched + '/' + citationData.total +

@@ -503,6 +503,11 @@ img { max-width: 100%; display: block; }
 .gs-table td.gs-val { text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
 .gs-right { min-width: 0; }
 .gs-chart { width: 100%; height: auto; display: block; max-height: 210px; }
+.gs-chart-note {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 165px; padding: 16px 18px; line-height: 1.75; font-size: 12.5px;
+  color: var(--ink-faint); background: #f8fafc; border: 1px dashed var(--line); border-radius: 8px;
+}
 .gs-grid { stroke: #e9edf1; stroke-width: 1; }
 .gs-tick { font-size: 11px; fill: #6b7683; }
 .gs-year { font-size: 11.5px; fill: #6b7683; }
