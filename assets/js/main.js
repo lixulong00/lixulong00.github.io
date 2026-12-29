@@ -403,8 +403,7 @@
         return '<li class="pub-item">' +
           '<div class="pub-year">' + p.year + '</div>' +
           '<div class="pub-body">' +
-            '<h3 class="pub-title"><a class="pub-title-link"' + paperLinkAttrs + '>' + esc(mainTitle) + '</a>' +
-              (p.algo ? '<span class="pub-algo">' + esc(p.algo) + '</span>' : '') + '</h3>' +
+            '<h3 class="pub-title"><a class="pub-title-link"' + paperLinkAttrs + '>' + esc(mainTitle) + '</a></h3>' +
             (subTitle ? '<p class="pub-title-sub"><a class="pub-title-link"' + paperLinkAttrs + '>' + esc(subTitle) + '</a></p>' : '') +
             '<p class="pub-authors">' + highlightAuthors(p.authors) + '</p>' +
             '<p class="pub-venue">' + esc(L(p.venue)) + '</p>' +
