@@ -29,16 +29,16 @@ window.SITE_DATA = {
   about: {
     paragraphs: [
       {
-        en: 'I am a Lecturer at the College of Artificial Intelligence, Taiyuan University of Technology, joining in August 2026. I received my Ph.D. in Information and Communication Engineering from the University of Science and Technology Beijing in July 2026 under the supervision of Prof. Wei Huangfu, through a combined Master–Ph.D. program (advisor during the Master phase: Prof. Keping Long). I completed my B.Eng. in Electronic Information Engineering at Shanxi University in 2020.',
-        zh: '2026 年 8 月起任太原理工大学人工智能学院讲师。2026 年 7 月毕业于北京科技大学，获信息与通信工程博士学位（硕博连读），导师皇甫伟教授；硕士阶段导师隆克平教授。2020 年毕业于山西大学电子信息工程专业，获学士学位。'
+        en: 'Since August 2026, I have been a Lecturer at the College of Artificial Intelligence, Taiyuan University of Technology, and a member of the Shanxi Key Laboratory of Industrial Internet Security (SKLIIS). I received my Ph.D. in Information and Communication Engineering from the University of Science and Technology Beijing in July 2026 under the supervision of Prof. Wei Huangfu (Master-phase advisor: Prof. Keping Long), and my B.Eng. from Shanxi University in 2020.',
+        zh: '2026 年 8 月起任太原理工大学人工智能学院讲师，工业互联网安全山西省重点实验室（SKLIIS）成员。2026 年 7 月获北京科技大学信息与通信工程博士学位（硕博连读），导师皇甫伟教授（硕士阶段导师隆克平教授）；2020 年获山西大学学士学位。'
       },
       {
-        en: 'My research lies at the intersection of multi-agent deep reinforcement learning and low-altitude industrial Internet of Things. I work on secure UAV-assisted data collection, computation offloading and resource allocation, information-age (AoI) minimization under physical-layer security constraints, and two-timescale reconfiguration of network slices and polymorphic networks. Methods I develop build on TD3 / SAC / PPO / MAPPO / MASAC, combined with random network distillation, attention mechanisms, cooperative-game Shapley values, primal–dual optimization and transfer learning.',
-        zh: '研究聚焦多智能体深度强化学习与低空工业物联网的交叉方向，包括无人机辅助的安全数据收集、计算卸载与资源分配、物理层安全约束下的信息年龄（AoI）优化，以及网络切片与多态网络的两时间尺度动态重构。方法上以 TD3 / SAC / PPO / MAPPO / MASAC 为基础，结合随机网络蒸馏置信评估、注意力机制、合作博弈 Shapley 值、原对偶优化与迁移学习，重点解决动态性、异构性、部分可观测性、维度变化与安全约束下的决策问题。'
+        en: 'My research focuses on low-altitude industrial IoT and industrial Internet security, including secure UAV-assisted communication and computing coordination, physical-layer security and information freshness, and dynamic reconfiguration of network slices and polymorphic networks. This work supports the low-altitude economy, manufacturing power, cyber power, and national security strategies by enabling reliable low-altitude networks and secure industrial data transmission for next-generation resilient infrastructure.',
+        zh: '研究聚焦低空工业物联网与工业互联网安全，主要包括无人机辅助的安全通信与算力协同、物理层安全与信息时效优化、网络切片与多态网络动态重构。相关研究服务低空经济、制造强国、网络强国与国家安全战略，为低空智联网建设、工业数据安全传输和下一代韧性网络提供技术支撑。'
       },
       {
-        en: 'I have published 12 first-author SCI/EI papers (6 in CAS Q1 Top journals, 2 in CAS Q2 Top journals, including one ESI Highly Cited Paper), co-authored 18 further papers (including another ESI Highly Cited Paper), and filed 10 patents. I have served as a reviewer for IEEE TWC, TMC, TCCN and TITS, as a Guest Editor for the Journal of Electronics & Information Technology, and presented work orally in English at ACM CoNEXT 2025 and IEEE UCom 2023/2025.',
-        zh: '以第一作者发表 SCI/EI 论文 12 篇（中科院一区 Top 6 篇、二区 Top 2 篇，含 ESI 高被引论文 1 篇），合作发表论文 18 篇（另含 ESI 高被引论文 1 篇），申请/授权专利 10 项。长期担任 IEEE TWC、TMC、TCCN、TITS 等期刊审稿人，担任《电子与信息学报》客座编辑，并在 ACM CoNEXT 2025、IEEE UCom 2023/2025 等会议进行全英文口头报告。'
+        en: 'My honors include the National Scholarship for Doctoral Students, USTB Outstanding Doctoral Dissertation Award (only recipient in my school), USTB Outstanding Graduate, and Nomination for USTB Top-10 Graduate Academic Star. I have published 12 first-author SCI/EI papers (one ESI Highly Cited) plus another ESI Highly Cited co-authored paper, and hold 10 invention patents filed or granted. I am a long-term reviewer for IEEE TWC, TMC, TCCN, and TITS, and currently serve as a Guest Editor for the Journal of Electronics & Information Technology.',
+        zh: '曾获博士研究生国家奖学金、北京科技大学优秀博士毕业论文（学院唯一）、北京科技大学优秀毕业生、研究生十佳学术之星提名奖。以第一作者发表 SCI/EI 论文 12 篇（含 ESI 高被引 1 篇），合作论文另含 ESI 高被引 1 篇，申请/授权发明专利 10 项。长期担任 IEEE TWC、TMC、TCCN、TITS 等期刊审稿人，现任《电子与信息学报》客座编辑。'
       }
     ],
     interestsShort: {
