@@ -4,7 +4,7 @@
    生成 assets/js/citations.json（source: 'Google Scholar'）。
    用法：node scripts/import-scholar-html.cjs /path/to/scholar-profile.html
    --------------------------------------------------------------------------
-   - 浏览器打开 https://scholar.google.com/citations?user=wIKP4g4AAAAJ&hl=zh-CN&pagesize=100
+   - 浏览器打开 https://scholar.google.com/citations?user=JxoxK20AAAAJ&hl=zh-CN&pagesize=100
    - Cmd+S / Ctrl+S 保存为「网页，全部」或「仅 HTML」（不要存 mhtml）
    - 自动按标题匹配本站 30 篇论文，提取每篇 Cited by / 被引用次数
    - 解析档案自身的总被引、h-index、i10-index 和逐年引用柱状图
@@ -109,22 +109,15 @@ function parseScholarHtml(html) {
     }
   }
 
-  // 3) 逐年引用柱状图（gsc_g_al 中 4 位年份与小数值交替出现）
+  // 3) 逐年引用柱状图：横轴年份在 span.gsc_g_t，柱顶数值在 span.gsc_g_al，按顺序一一对应
   const byYear = {};
+  const yrRe = /class="[^"]*gsc_g_t[^"]*"[^>]*>\s*(\d{4})\s*<\/span>/g;
   const alRe = /class="[^"]*gsc_g_al[^"]*"[^>]*>\s*(\d{1,6})\s*<\/span>/g;
-  const alVals = [];
-  let am;
-  while ((am = alRe.exec(html))) alVals.push(am[1]);
-  // Scholar 每根柱子先输出数值标签，再输出年份标签（或反之），用相邻配对识别
-  for (let i = 0; i < alVals.length; i++) {
-    const cur = alVals[i];
-    if (/^20\d\d$/.test(cur)) {
-      const prev = i > 0 ? alVals[i - 1] : null;
-      const next = i + 1 < alVals.length ? alVals[i + 1] : null;
-      const val = (prev !== null && !/^20\d\d$/.test(prev)) ? prev : (next !== null && !/^20\d\d$/.test(next) ? next : null);
-      if (val !== null) byYear[parseInt(cur, 10)] = parseInt(val, 10);
-    }
-  }
+  const yrs = [], als = [];
+  let m2;
+  while ((m2 = yrRe.exec(html))) yrs.push(parseInt(m2[1], 10));
+  while ((m2 = alRe.exec(html))) als.push(parseInt(m2[1], 10));
+  yrs.forEach((y, i) => { if (als[i] !== undefined) byYear[y] = als[i]; });
   return { rows, profileStats, byYear };
 }
 
@@ -175,15 +168,15 @@ function main() {
   const totalCitations = counts.reduce((s, n) => s + n, 0);
   const nowYear = new Date().getFullYear();
   const sinceYear = nowYear - 5;
+  const ps = parsed.profileStats;
   const st = {
     sinceYear: sinceYear,
-    citations: totalCitations,
-    // 本站所有论文均为 2023 年及以后发表，其全部引用都发生在 2021 年之后
-    citationsSince: totalCitations,
-    hIndex: hIndex(counts),
-    hIndexSince: hIndex(counts),
-    i10Index: counts.filter(n => n >= 10).length,
-    i10IndexSince: counts.filter(n => n >= 10).length,
+    citations: ps ? ps.citations : totalCitations,
+    citationsSince: ps ? ps.citationsSince : totalCitations,
+    hIndex: ps ? ps.hIndex : hIndex(counts),
+    hIndexSince: ps ? ps.hIndexSince : hIndex(counts),
+    i10Index: ps ? ps.i10Index : counts.filter(n => n >= 10).length,
+    i10IndexSince: ps ? ps.i10IndexSince : counts.filter(n => n >= 10).length,
     byYear: Object.keys(parsed.byYear).length
       ? parsed.byYear
       : (prevData.stats && prevData.stats.byYear) || {}
@@ -194,10 +187,12 @@ function main() {
   const out = {
     updated: localDate,
     source: 'Google Scholar',
-    sourceUrl: 'https://scholar.google.com/citations?user=wIKP4g4AAAAJ',
+    sourceUrl: 'https://scholar.google.com/citations?user=JxoxK20AAAAJ',
+    partial: false,
+    profilePaperCount: parsed.rows.length,
     total: pubs.length,
     matched: matched,
-    totalCitations: totalCitations,
+    totalCitations: st.citations,
     stats: st,
     profileStats: parsed.profileStats,
     papers: byRank

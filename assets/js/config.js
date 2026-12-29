@@ -12,8 +12,8 @@ window.SITE_CONFIG = {
   // GitHub 用户名。GitHub Pages 仓库名必须是 <githubUser>.github.io
   githubUser: 'lixulong00',
 
-  // Google Scholar 主页地址里的 user= 后面那串 ID（已从公开检索确认，邮箱 xs.ustb.edu.cn）
-  scholarId: 'wIKP4g4AAAAJ',
+  // Google Scholar 主页地址里的 user= 后面那串 ID（本人提供的个人主页 ID）
+  scholarId: 'JxoxK20AAAAJ',
 
   // 简历中出现的 Scholar 标识，仅作为展示文字（不影响链接）
   scholarLabel: 'xulongli',

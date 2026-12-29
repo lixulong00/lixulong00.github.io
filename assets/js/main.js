@@ -326,8 +326,11 @@
             ? '<span>' + (lang === 'zh' ? '数据来源 ' : 'Source: ') +
               '<a href="https://scholar.google.com/citations?user=' + esc(CFG.scholarId) + '" target="_blank" rel="noopener noreferrer">Google Scholar</a>' +
               ' · ' + (lang === 'zh' ? '更新于 ' : 'updated ') + esc(citationData.updated) + '</span>' +
-              '<span>' + (lang === 'zh' ? '口径：Google Scholar 逐篇检索的被引数（已核实 ' : 'Scope: per-paper Google Scholar citation counts (') +
-                (citationData.matched || 0) + (lang === 'zh' ? '/' + (citationData.total || 0) + ' 篇' + (citationData.partial ? '，其余核对中' : '') + '）' : '/' + (citationData.total || 0) + ' verified' + (citationData.partial ? ', rest pending)' : ')')) + '</span>'
+              (citationData.partial
+                ? '<span>' + (lang === 'zh' ? '口径：Google Scholar 逐篇检索的被引数（已核实 ' : 'Scope: per-paper Google Scholar citation counts (') +
+                  (citationData.matched || 0) + (lang === 'zh' ? '/' + (citationData.total || 0) + ' 篇，其余核对中）' : '/' + (citationData.total || 0) + ' verified, rest pending)') + '</span>'
+                : '<span>' + (lang === 'zh' ? '口径：个人档案官方指标与逐年曲线（档案收录 ' : 'Scope: official profile metrics and yearly curve (') +
+                  (citationData.profilePaperCount || citationData.matched || 0) + (lang === 'zh' ? ' 篇论文）' : ' articles in profile)')) + '</span>'
             : '<span>' + (lang === 'zh' ? '数据来源 ' : 'Source: ') +
               '<a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a>' +
               ' · ' + (lang === 'zh' ? '每日自动更新' : 'updated daily') + ' · ' + esc(citationData.updated) + '</span>' +
@@ -447,15 +450,17 @@
         credit.hidden = false;
         var scholarUrl = 'https://scholar.google.com/citations?user=' + encodeURIComponent(CFG.scholarId || '');
         credit.innerHTML = citationData.source === 'Google Scholar'
-          ? (lang === 'zh'
-              ? '引用数据来自 <a href="' + scholarUrl + '" target="_blank" rel="noopener noreferrer">Google Scholar</a> 逐篇检索核实，更新于 ' +
-                esc(citationData.updated) + '（已核实 ' + citationData.matched + '/' + citationData.total + ' 篇' +
-                (citationData.partial ? '，其余核对中；上方汇总仅统计已核实的 ' + citationData.matched + ' 篇' : '') +
-                '）；点击「被引 X 次」可在 Google Scholar 查看引用该文的文献。'
-              : 'Citation counts verified per paper on <a href="' + scholarUrl + '" target="_blank" rel="noopener noreferrer">Google Scholar</a>, updated ' +
-                esc(citationData.updated) + ' (' + citationData.matched + '/' + citationData.total + ' papers verified' +
-                (citationData.partial ? '; totals above sum verified papers only' : '') +
-                '). Click a "Cited by X" badge to view citing articles on Google Scholar.')
+          ? (citationData.partial
+              ? (lang === 'zh'
+                  ? '引用数据来自 <a href="' + scholarUrl + '" target="_blank" rel="noopener noreferrer">Google Scholar</a> 逐篇检索核实，更新于 ' +
+                    esc(citationData.updated) + '（已核实 ' + citationData.matched + '/' + citationData.total + ' 篇，其余核对中；上方汇总仅统计已核实的 ' + citationData.matched + ' 篇）。'
+                  : 'Citation counts verified per paper on <a href="' + scholarUrl + '" target="_blank" rel="noopener noreferrer">Google Scholar</a>, updated ' + esc(citationData.updated) + '.')
+              : (lang === 'zh'
+                  ? '引用数据来自 <a href="' + scholarUrl + '" target="_blank" rel="noopener noreferrer">Google Scholar 个人主页</a>，更新于 ' +
+                    esc(citationData.updated) + '；上方统计表与逐年柱状图为个人档案官方指标（档案已认领 ' + (citationData.profilePaperCount || '') +
+                    ' 篇论文）。下方论文标签优先采用档案内的合并被引数，未认领进档案的论文采用 Scholar 逐篇检索值；点击「被引 X 次」可查看引用详情。'
+                  : 'Data from <a href="' + scholarUrl + '" target="_blank" rel="noopener noreferrer">Google Scholar profile</a>, updated ' +
+                    esc(citationData.updated) + '. Upper table and yearly bars are official profile metrics; per-paper badges use profile citation counts where claimed.'))
           : (lang === 'zh'
               ? '引用数据来自 <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a>，更新于 ' +
                 esc(citationData.updated) + '（已匹配 ' + citationData.matched + '/' + citationData.total +
