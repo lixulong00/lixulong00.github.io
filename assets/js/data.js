@@ -94,62 +94,50 @@ window.SITE_DATA = {
   research: [
     {
       icon: 'uav',
-      title: { en: 'UAV-Assisted Industrial IoT & MEC', zh: '低空工业物联网与无人机辅助边缘计算' },
+      title: { en: 'Low-Altitude Intelligent Networks & UAV Cooperation', zh: '低空智能网络与无人机协同优化' },
       desc: {
-        en: 'Joint optimization of UAV 3D trajectories, task offloading ratios, spectrum and computing resources for low-latency, high-success-rate services in industrial and vehicular networks.',
-        zh: '面向工业与车联网场景，联合优化无人机三维轨迹、任务卸载比例、频谱与算力资源分配，提升任务成功率、降低时延并保障用户公平性。'
+        en: 'For the low-altitude economy and large-scale UAV applications, joint optimization of 3D UAV trajectory planning, computation offloading, and spectrum/computing resource allocation to improve coverage, efficiency, and reliability in complex industrial scenarios.',
+        zh: '面向低空经济发展与无人机规模化应用，研究无人机辅助网络中的三维轨迹规划、算力卸载与频谱/计算资源协同配置，提升复杂工业场景下低空网络的覆盖能力、运行效率与服务可靠性。'
       },
       keywords: {
-        en: ['Computation Offloading', 'Trajectory Planning', 'Resource Allocation', 'KMASAC / PMASAC'],
-        zh: ['计算卸载', '轨迹规划', '资源分配', 'KMASAC / PMASAC']
+        en: ['Low-Altitude Networks', 'Trajectory Planning', 'MEC Offloading', 'Resource Allocation'],
+        zh: ['低空智联网', '轨迹规划', '边缘计算卸载', '资源协同配置']
       }
     },
     {
       icon: 'shield',
-      title: { en: 'Physical-Layer Security & Adversarial Eavesdropping', zh: '物理层安全与对抗智能窃听' },
+      title: { en: 'Industrial Internet Security & Physical-Layer Protection', zh: '工业互联网安全与物理层防护' },
       desc: {
- en: 'Modeling intelligent eavesdropping UAVs as adversarial agents; zero-sum games, cooperative jamming, UAV-IRS phase design and secrecy-rate maximization under worst-case guarantees.',
-        zh: '将智能窃听无人机建模为对抗智能体，研究零和博弈、协同人工噪声干扰、UAV-IRS 相移设计与最坏情况下的保密速率最大化。'
+        en: 'Addressing open security threats to industrial Internet and low-altitude links, physical-layer secure transmission, intelligent anti-eavesdropping, and cooperative anti-jamming mechanisms that guarantee information freshness and build a trustworthy industrial wireless foundation.',
+        zh: '面向工业互联网与低空链路的开放安全威胁，研究物理层安全传输、智能抗窃听与协同抗干扰机制，在保障信息时效性的同时构建安全可控的工业无线通信底座。'
       },
       keywords: {
-        en: ['Adversarial MARL', 'Zero-Sum Game', 'Cooperative Jamming', 'ARL-MAPPO / PD-CMASAC'],
-        zh: ['对抗多智能体强化学习', '零和博弈', '协同干扰', 'ARL-MAPPO / PD-CMASAC']
-      }
-    },
-    {
-      icon: 'pulse',
-      title: { en: 'Information Freshness (AoI) & Variable-Dimension Decisions', zh: '信息新鲜度（AoI）与变维智能决策' },
-      desc: {
-        en: 'Attention-driven policy and critic networks for time-varying observation/action dimensions, minimizing average or weighted Age of Information while balancing energy and fairness.',
-        zh: '利用注意力机制处理时变的观测与动作维度，最小化平均/加权信息年龄，并兼顾能耗与公平性；引入随机网络蒸馏置信加权提升样本效率。'
-      },
-      keywords: {
-        en: ['Age of Information', 'Attention Mechanism', 'Random Network Distillation', 'ATD3 / AMATD3 / CTD3'],
-        zh: ['信息年龄', '注意力机制', '随机网络蒸馏', 'ATD3 / AMATD3 / CTD3']
-      }
-    },
-    {
-      icon: 'layers',
-      title: { en: 'Network Slicing & Polymorphic Network Reconfiguration', zh: '网络切片与多态网络动态重构' },
-      desc: {
-        en: 'Two-timescale reinforcement learning that decides whether and when to reconfigure slices from critic-value or confidence estimates, rather than fixed time windows; guided by the free-energy-minimization principle.',
-        zh: '以两时间尺度强化学习，依据评论家网络收益预测或置信度评估，自动决定是否及何时重构网络切片，替代固定周期方案；并以自由能最小化原理指导多态网络形态演化。'
-      },
-      keywords: {
-        en: ['Two-Timescale RL', 'Self-Adjusting Slicing', 'Free Energy Principle', 'SaTPPO / CST-RL / FEM-TRL'],
-        zh: ['两时间尺度强化学习', '自调整网络切片', '自由能原理', 'SaTPPO / CST-RL / FEM-TRL']
+        en: ['Industrial Internet Security', 'Physical-Layer Security', 'Secure Communication', 'Information Freshness'],
+        zh: ['工业互联网安全', '物理层安全', '保密通信', '信息时效优化']
       }
     },
     {
       icon: 'network',
-      title: { en: 'Integrated Sensing, Communication & Computation', zh: '通感算一体化与应急空地协同' },
+      title: { en: 'Integrated Sensing, Communication & Computing', zh: '通感算一体化与空地智能协同' },
       desc: {
-        en: 'Air–ground collaborative ISAC/ISCC for emergency rescue and industrial PONs; transfer learning and primal–dual DRL for rapidly changing environments and constrained optimization.',
-        zh: '面向应急救援与工业无源光网络的空地协同通感一体化/通感算一体化；用迁移学习与原对偶深度强化学习应对环境突变和约束优化。'
+        en: 'For new industrialization and intelligent manufacturing, deep integration of communication, sensing, and edge computing with joint task scheduling and resource optimization in air-ground collaborative networks for real-time, high-precision industrial IoT services.',
+        zh: '面向新型工业化与智能制造需求，深度融合通信、感知与边缘计算能力，研究空地协同网络的任务调度与资源联合优化机制，支撑工业物联网高实时、高精度业务应用。'
       },
       keywords: {
-        en: ['ISAC / ISCC', 'Transfer DRL', 'Primal–Dual SAC', 'Industrial PON'],
-        zh: ['通感一体化 / 通感算一体化', '迁移强化学习', '原对偶 SAC', '工业 PON']
+        en: ['ISCC / ISAC', 'Air-Ground Cooperation', 'Task Scheduling', 'Industrial IoT'],
+        zh: ['通感算一体化', '空地协同', '任务调度', '工业物联网']
+      }
+    },
+    {
+      icon: 'layers',
+      title: { en: 'Resilient Network Slicing & Dynamic Reconfiguration', zh: '弹性网络切片与多态网络重构' },
+      desc: {
+        en: 'For next-generation network infrastructure, on-demand network slice customization and dynamic polymorphic network reconfiguration to strengthen adaptability, resilience, and resource efficiency under varying services and topology disturbances.',
+        zh: '面向网络强国与未来网络基础设施演进，研究网络切片按需定制与多态网络动态重构机制，增强网络在业务变化与拓扑扰动下的自适应调控能力、弹性恢复能力与资源利用效率。'
+      },
+      keywords: {
+        en: ['Network Slicing', 'Polymorphic Networks', 'Dynamic Reconfiguration', 'Resilient Networks'],
+        zh: ['网络切片', '多态网络', '动态重构', '韧性网络']
       }
     }
   ],
