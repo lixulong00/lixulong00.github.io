@@ -121,6 +121,11 @@ function parseScholarHtml(html) {
   return { rows, profileStats, byYear };
 }
 
+// 个别论文在 Scholar 档案中登记的题名与本站译名差异较大，按 rank 配置别名确保稳定匹配
+const SCHOLAR_ALIASES = {
+  19: ['UAV spatiotemporal crowdsourcing resource allocation based on deep reinforcement learning']
+};
+
 function main() {
   const file = process.argv[2];
   if (!file || !fs.existsSync(file)) {
@@ -129,38 +134,60 @@ function main() {
   }
   const html = fs.readFileSync(file, 'utf8');
   const parsed = parseScholarHtml(html);
+  if (!parsed.profileStats || parsed.rows.length === 0) {
+    console.error('Invalid Scholar profile HTML (missing profile stats or article rows); keeping previous citations.json.');
+    process.exit(1);
+  }
   console.log(`Parsed ${parsed.rows.length} rows from Scholar HTML. Profile stats:`, JSON.stringify(parsed.profileStats), 'byYear:', JSON.stringify(parsed.byYear));
 
   const byRank = {};
   let matched = 0;
   const unmatchedRanks = [];
+  const usedRowIdx = new Set();
+  const matchedRowTitles = new Set();
   pubs.forEach(p => {
     const prev = prevPapers[p.rank] || {};
-    let best = null, bestScore = 0, secondScore = 0;
-    for (const r of parsed.rows) {
-      const s = Math.max(simScore(p.title.en, r.title), simScore(p.title.zh, r.title));
-      if (s > bestScore) { secondScore = bestScore; bestScore = s; best = r; }
+    let best = null, bestScore = 0, bestIdx = -1, secondScore = 0;
+    for (let i = 0; i < parsed.rows.length; i++) {
+      if (usedRowIdx.has(i)) continue;
+      const r = parsed.rows[i];
+      const aliases = SCHOLAR_ALIASES[p.rank] || [];
+      const s = Math.max(
+        simScore(p.title.en, r.title),
+        simScore(p.title.zh, r.title),
+        ...aliases.map(a => simScore(a, r.title))
+      );
+      if (s > bestScore) { secondScore = bestScore; bestScore = s; best = r; bestIdx = i; }
       else if (s > secondScore) { secondScore = s; }
     }
-    let count = null, link = null, rowTitle = null;
+    let count = null, link = null, fromProfile = false, rowTitle = null;
     if (best && bestScore >= 0.86) {
+      usedRowIdx.add(bestIdx);
+      matchedRowTitles.add(best.title);
       count = best.count;
       link = best.link;
+      fromProfile = true;
       rowTitle = best.title;
       matched++;
     } else {
       unmatchedRanks.push(`${p.rank}(best=${bestScore.toFixed(2)}:${best ? best.title.slice(0, 40) : '-'})`);
+      // 未认领进档案的论文：保留此前已核实的 Google Scholar 逐篇检索引用数
+      if (prevData.source === 'Google Scholar' && prev.count !== null && prev.count !== undefined) {
+        count = prev.count;
+        link = prev.link || null;
+      }
     }
     byRank[p.rank] = {
       doi: prev.doi || null,
       title: p.title.en,
       count: count,
       link: link,
-      openalex: prev.openalex || null,
+      fromProfile: fromProfile,
+      openalexCount: prev.openalexCount !== undefined ? prev.openalexCount : (prevData.source !== 'Google Scholar' ? prev.count : null),
       yearly: prev.yearly || []
     };
     if (count !== null) {
-      byRank[p.rank]._rowTitle = rowTitle; // 临时输出核对用，写文件前删除
+      byRank[p.rank]._rowTitle = rowTitle || p.title.en; // 临时输出核对用，写文件前删除
     }
   });
 
