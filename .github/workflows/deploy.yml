@@ -4,9 +4,6 @@ name: Deploy academic homepage
 on:
   push:
     branches: [main]
-  # 每天 UTC 19:17（北京时间次日 03:17）自动刷新引用统计并重新发布
-  schedule:
-    - cron: '17 19 * * *'
   workflow_dispatch:
 
 permissions:
@@ -31,20 +28,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Refresh citation counts (Google Scholar profile)
-        run: node scripts/fetch-scholar-daily.cjs
-      - name: Commit refreshed citation counts
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/js/citations.json
-          if git diff --cached --quiet; then
-            echo "No citation changes to commit"
-          else
-            git commit -m "chore: refresh Google Scholar citation counts [skip ci]"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
